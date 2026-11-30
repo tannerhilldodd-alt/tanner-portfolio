@@ -219,6 +219,8 @@ dialog.panel form{display:grid;gap:14px}
 .res-item a.t:hover .arr{color:var(--ink)}
 .res-item .when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .res-item .sub{font-size:14px;color:var(--mute)}
+.res-item p .ln{display:block}
+.res-item p .ln+.ln{margin-top:7px}
 .res-item p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#333;white-space:pre-line;max-width:62ch}
 .view-in .res>*{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
 /* Resume, editing on the page */
@@ -400,27 +402,7 @@ const DEFAULT_CONTENT = {
     {src:"media/clip-02.mp4", poster:"media/clip-02.jpg"}
   ],
   archive:[],
-  /* Placeholder resume until the real one is filled in */
-  resume:{
-    intro:"I'm a videographer and editor studying at Clemson University, where I film and edit for Clemson Creative Video. I like work that feels cinematic: clean frames, real moments and sound that pulls you in.",
-    pdf:"",
-    sections:[
-      {title:"Experience",items:[
-        {title:"Videographer and editor",sub:"Clemson University Creative Video",when:"2024 to now",text:"Placeholder. Shoot and edit short pieces for social and web. Replace this with what you actually do there."},
-        {title:"Freelance videographer",sub:"Fort Mill, SC",when:"2022 to now",text:"Placeholder. Event, music and brand work for local clients."}
-      ]},
-      {title:"Projects",items:[
-        {title:"Project name",url:"https://www.instagram.com/tannerfilmedthat/",sub:"Client or team",when:"2025",text:"Placeholder. One or two lines on the project. The title links to the video."},
-        {title:"Another project",url:"https://www.tiktok.com/@tannerfilmedthat",when:"2025",text:"Placeholder. Titles with a link get a small arrow."}
-      ]},
-      {title:"Education",items:[
-        {title:"Clemson University",sub:"Degree and major",when:"Expected 20XX"}
-      ]},
-      {title:"Skills",items:[
-        {title:"Tools",text:"Placeholder. For example: Premiere Pro, DaVinci Resolve, After Effects, Sony cameras, gimbal, drone."}
-      ]}
-    ]
-  }
+  resume:{"intro": "I'm a videographer for Clemson University Athletics Creative Solutions and the founder of Tannerfilmedthat, a photo and video business with 400+ clients. I study Packaging Science at Clemson and like work that feels cinematic: clean frames, real moments and fast turnarounds.", "pdf": "", "sections": [{"title": "Experience", "items": [{"title": "Videographer, Creative Video Production", "sub": "Clemson University Athletics, Creative Solutions", "when": "May 2026 to now", "text": "Shot and edited 35+ games and events across all Clemson Athletics sports in the first 7 months, working 25 hours a week alongside a full course load.\nDeliver 1 to 3 edits per game plus a weekly social project: highlights, hype videos, recaps and player features for Clemson's official social channels.\nTurn around game-day edits in as little as 35 minutes from the final whistle.\nTrain newer student videographers on shooting and editing workflows."}, {"title": "Tannerfilmedthat", "url": "https://www.instagram.com/tannerfilmedthat/", "sub": "Founder, freelance photographer and videographer", "when": "2022 to now", "text": "Built a freelance photo and video business serving 400+ clients and generating $25,000+ in revenue, handling all pricing, contracts and invoicing.\nProvided media coverage for every team and player at an Adidas 3SSB basketball tournament. Other clients include Charlotte FC and recording artists Dylan Gossett and The 502s.\nGrew an audience of 24,000+ followers (15,400 TikTok, 8,800 Instagram) with 15M+ views in the past 12 months.\nDesigned and sold $4,000+ of photo-editing presets through Gumroad."}, {"title": "Sports photographer", "sub": "GMFlo", "when": "Aug 2025 to Feb 2026", "text": "Photographed 15+ Clemson football and basketball games, publishing 1 to 2 articles per game.\nEarned media credentials for Syracuse vs. Clemson and the Pinstripe Bowl (Clemson vs. Penn State)."}]}, {"title": "Leadership", "items": [{"title": "Chief Marketing Officer", "sub": "Chapter Room", "when": "Jul 2026 to now", "text": "Lead marketing on a 9-person team building Chapter Room, a free iOS app for fraternity and sorority chapter operations (pre-launch).\nSecured onboarding with Acacia Fraternity's national headquarters ahead of launch."}, {"title": "Founder, athletics and news social media", "sub": "Fort Mill High School Student Media", "when": "2023 to 2025", "text": "Launched the school's athletics and news social media accounts and ran them solo through graduation. Trained the student successors who now run them for thousands of followers."}]}, {"title": "Education", "items": [{"title": "Clemson University", "sub": "B.S. Packaging Science · GPA 3.94", "when": "Expected May 2029", "text": "President's List (Fall 2025), Dean's List (Spring 2026), SC LIFE Scholarship, Clemson Athletics Creative Solutions scholarship.\nPackaging Science Club."}]}, {"title": "Awards", "items": [{"title": "3rd place, Medical Photography", "sub": "HOSA South Carolina State Competition", "when": "2023"}]}, {"title": "Skills", "items": [{"title": "Software", "text": "Adobe Creative Cloud, 6+ years (Premiere Pro, After Effects, Photoshop, Illustrator, Lightroom, InDesign); Final Cut Pro, DaVinci Resolve, CapCut, Canva."}, {"title": "Production", "text": "Photography and videography, live-event shooting, fast-turnaround editing, camera rigs and external monitoring (Sony a7R IV), drone footage."}, {"title": "Content and business", "text": "Short-form video strategy, Instagram and TikTok analytics, client pricing and contracts, digital product sales."}]}]}
 };
 
 const $=id=>document.getElementById(id);
@@ -573,7 +555,7 @@ function renderResume(){
       if(E)t=ed('span','t',k+'title',it.title,'Title');
       else t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
       const tools=E?`<div class="r-tools"><input type="url" data-rl="${si}.${ii}" value="${esc(it.url)}" placeholder="Link (optional), makes the title clickable" aria-label="Link">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<items.length-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove</button></div>`:'';
-      return `<div class="res-item"><div class="hd">${t}${ed('span','when',k+'when',it.when,'Dates')}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${ed('p','',k+'text',it.text,'Description')}${tools}</div>`;
+      return `<div class="res-item"><div class="hd">${t}${ed('span','when',k+'when',it.when,'Dates')}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${E?ed('p','',k+'text',it.text,'Description'):(it.text?`<p>${it.text.split(/\n+/).map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p>`:'')}${tools}</div>`;
     }).join('');
     const stools=E?`<div class="r-tools"><button type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>${si>0?`<button type="button" data-r="sup" data-s="${si}">Move section up</button>`:''}${si<S.length-1?`<button type="button" data-r="sdown" data-s="${si}">Move section down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div>`:'';
     row(label,`<div class="res-list">${body}</div>${stools}`);

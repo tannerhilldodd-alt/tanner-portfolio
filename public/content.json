@@ -10,8 +10,99 @@
     "linkedin": "https://www.linkedin.com/in/tanner-dodd-0245252a5/"
   },
   "clips": [
-    { "src": "media/clip-01.mp4", "poster": "media/clip-01.jpg" },
-    { "src": "media/clip-02.mp4", "poster": "media/clip-02.jpg" }
+    {
+      "src": "media/clip-01.mp4",
+      "poster": "media/clip-01.jpg"
+    },
+    {
+      "src": "media/clip-02.mp4",
+      "poster": "media/clip-02.jpg"
+    }
   ],
-  "archive": []
+  "archive": [],
+  "resume": {
+    "intro": "I'm a videographer for Clemson University Athletics Creative Solutions and the founder of Tannerfilmedthat, a photo and video business with 400+ clients. I study Packaging Science at Clemson and like work that feels cinematic: clean frames, real moments and fast turnarounds.",
+    "pdf": "",
+    "sections": [
+      {
+        "title": "Experience",
+        "items": [
+          {
+            "title": "Videographer, Creative Video Production",
+            "sub": "Clemson University Athletics, Creative Solutions",
+            "when": "May 2026 to now",
+            "text": "Shot and edited 35+ games and events across all Clemson Athletics sports in the first 7 months, working 25 hours a week alongside a full course load.\nDeliver 1 to 3 edits per game plus a weekly social project: highlights, hype videos, recaps and player features for Clemson's official social channels.\nTurn around game-day edits in as little as 35 minutes from the final whistle.\nTrain newer student videographers on shooting and editing workflows."
+          },
+          {
+            "title": "Tannerfilmedthat",
+            "url": "https://www.instagram.com/tannerfilmedthat/",
+            "sub": "Founder, freelance photographer and videographer",
+            "when": "2022 to now",
+            "text": "Built a freelance photo and video business serving 400+ clients and generating $25,000+ in revenue, handling all pricing, contracts and invoicing.\nProvided media coverage for every team and player at an Adidas 3SSB basketball tournament. Other clients include Charlotte FC and recording artists Dylan Gossett and The 502s.\nGrew an audience of 24,000+ followers (15,400 TikTok, 8,800 Instagram) with 15M+ views in the past 12 months.\nDesigned and sold $4,000+ of photo-editing presets through Gumroad."
+          },
+          {
+            "title": "Sports photographer",
+            "sub": "GMFlo",
+            "when": "Aug 2025 to Feb 2026",
+            "text": "Photographed 15+ Clemson football and basketball games, publishing 1 to 2 articles per game.\nEarned media credentials for Syracuse vs. Clemson and the Pinstripe Bowl (Clemson vs. Penn State)."
+          }
+        ]
+      },
+      {
+        "title": "Leadership",
+        "items": [
+          {
+            "title": "Chief Marketing Officer",
+            "sub": "Chapter Room",
+            "when": "Jul 2026 to now",
+            "text": "Lead marketing on a 9-person team building Chapter Room, a free iOS app for fraternity and sorority chapter operations (pre-launch).\nSecured onboarding with Acacia Fraternity's national headquarters ahead of launch."
+          },
+          {
+            "title": "Founder, athletics and news social media",
+            "sub": "Fort Mill High School Student Media",
+            "when": "2023 to 2025",
+            "text": "Launched the school's athletics and news social media accounts and ran them solo through graduation. Trained the student successors who now run them for thousands of followers."
+          }
+        ]
+      },
+      {
+        "title": "Education",
+        "items": [
+          {
+            "title": "Clemson University",
+            "sub": "B.S. Packaging Science · GPA 3.94",
+            "when": "Expected May 2029",
+            "text": "President's List (Fall 2025), Dean's List (Spring 2026), SC LIFE Scholarship, Clemson Athletics Creative Solutions scholarship.\nPackaging Science Club."
+          }
+        ]
+      },
+      {
+        "title": "Awards",
+        "items": [
+          {
+            "title": "3rd place, Medical Photography",
+            "sub": "HOSA South Carolina State Competition",
+            "when": "2023"
+          }
+        ]
+      },
+      {
+        "title": "Skills",
+        "items": [
+          {
+            "title": "Software",
+            "text": "Adobe Creative Cloud, 6+ years (Premiere Pro, After Effects, Photoshop, Illustrator, Lightroom, InDesign); Final Cut Pro, DaVinci Resolve, CapCut, Canva."
+          },
+          {
+            "title": "Production",
+            "text": "Photography and videography, live-event shooting, fast-turnaround editing, camera rigs and external monitoring (Sony a7R IV), drone footage."
+          },
+          {
+            "title": "Content and business",
+            "text": "Short-form video strategy, Instagram and TikTok analytics, client pricing and contracts, digital product sales."
+          }
+        ]
+      }
+    ]
+  }
 }
