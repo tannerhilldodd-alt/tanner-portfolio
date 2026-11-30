@@ -251,6 +251,30 @@ dialog.panel form{display:grid;gap:14px}
 .r-add-sec{display:none}
 .editing .r-add-sec{display:grid}
 
+/* Visitor stats panel (editor only) */
+dialog.panel.stats{width:min(620px,calc(100vw - 32px))}
+.st{display:grid;gap:22px}
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;font-size:12px;padding:6px 11px;border-radius:999px;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.st-kpis{display:flex;gap:40px}
+.st-kpis b{display:block;font-size:34px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.st-kpis span{font-size:13px;color:var(--mute)}
+.st-chart{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line)}
+.st-chart i{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;cursor:default}
+.st-chart i b{display:block;width:100%;background:var(--ink);border-radius:4px 4px 0 0;min-height:0}
+.st-chart i:hover b,.st-chart i.on b{background:#555}
+.st-chart i.zero b{height:2px!important;background:var(--line);border-radius:0}
+.st-tip{font-size:12px;color:var(--mute);margin-top:-14px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.st-lists{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+.st-lists h3{margin:0 0 8px;font-size:12px;font-weight:500}
+.st-lists ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.st-lists li{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.st-lists li s{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:4px;z-index:-1;text-decoration:none}
+.st-lists li span:last-child{color:var(--mute)}
+.st-lists .none{font-size:13px;color:var(--mute)}
+@media (max-width:520px){.st-lists{grid-template-columns:1fr}.st-kpis{gap:28px}}
 @media (max-width:760px){
   .about{grid-template-columns:minmax(0,1fr)}
   .about .portrait{max-width:320px}
@@ -341,6 +365,7 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 <!-- Editor bar -->
 <div class="bar" id="bar" role="toolbar" aria-label="Editor">
   <span class="state" id="state">Editing</span>
+  <button class="btn ghost" type="button" id="b-stats">Visitors</button>
   <button class="btn ghost" type="button" id="b-details">Site details</button>
   <button class="btn ghost" type="button" id="b-date">Set date to today</button>
   <button class="btn ghost" type="button" id="b-discard">Discard</button>
@@ -393,6 +418,22 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
     <div class="row"><button class="btn" type="submit">Done</button></div>
   </form>
 </dialog>
+
+<dialog class="panel stats" id="statsdlg" aria-labelledby="st-h"><div class="st">
+  <div class="st-head"><div><h2 id="st-h">Visitors</h2><span class="note" id="st-note">Loading…</span></div>
+    <div class="seg" id="st-range"><button type="button" data-d="7">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90">90 days</button></div></div>
+  <div class="st-kpis"><div><b id="st-vis">–</b><span>Visitors</span></div><div><b id="st-views">–</b><span>Page views</span></div></div>
+  <div><div class="st-chart" id="st-chart" role="img" aria-label="Visitors per day"></div></div>
+  <div class="st-tip" id="st-tip"></div>
+  <div class="st-lists">
+    <div><h3>Where they came from</h3><ol id="st-refs"></ol></div>
+    <div><h3>Pages</h3><ol id="st-pages"></ol></div>
+    <div><h3>Countries</h3><ol id="st-countries"></ol></div>
+    <div><h3>Devices</h3><ol id="st-devices"></ol></div>
+  </div>
+  <p class="note" style="margin:0">Counted without cookies. Your own visits don't count while you're unlocked. People who type the address or tap a link inside some apps show no source.</p>
+  <div class="row"><button class="btn" type="button" id="st-close">Done</button></div>
+</div></dialog>
 
 <input type="file" id="pdf-picker" accept="application/pdf" hidden>
 
@@ -628,6 +669,7 @@ function route(){
   document.querySelectorAll('header nav a[data-view]').forEach(l=>{
     if(l.dataset.view===name)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
   });
+  track(name==='work'?'portfolio':name);
   clearTimeout(swapTimer);
   const enter=()=>{
     VIEWS.filter(v=>v!==name).map(pg).forEach(m=>{m.hidden=true;m.classList.remove('view-out','view-in');m.querySelectorAll('video').forEach(v=>v.pause());m.querySelectorAll('.snd[aria-pressed="true"]').forEach(b=>setSound(b,false));});
@@ -735,6 +777,68 @@ $('b-save').onclick=async()=>{
   }catch(err){toast(err.status===401?'Your session ended. Unlock again to save':'Saving failed. Try again');}
   b.textContent='Save changes';markDirty();
 };
+
+/* ---------- Visit counting (no cookies; skipped in preview) ---------- */
+let refSent=false;
+function track(p){
+  if(!live||editing)return;
+  try{
+    const b=JSON.stringify({p,r:refSent?'':document.referrer});refSent=true;
+    if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',b)))fetch('/api/hit',{method:'POST',body:b,keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+
+/* ---------- Visitors panel (editor) ---------- */
+const ST_PAGES={resume:'Resume',portfolio:'Portfolio',archive:'Archive',contact:'Contact',retro:'Retro page',channels:'Channel menu'};
+const ST_REFS={'instagram.com':'Instagram','tiktok.com':'TikTok','linkedin.com':'LinkedIn','google.com':'Google','x.com':'X','twitter.com':'X','facebook.com':'Facebook','youtube.com':'YouTube','bing.com':'Bing','duckduckgo.com':'DuckDuckGo','snapchat.com':'Snapchat','reddit.com':'Reddit'};
+const ST_DEV={phone:'Phone',computer:'Computer',tablet:'Tablet'};
+let stDays=30;
+const fmtN=n=>Number(n||0).toLocaleString('en-US');
+const dayLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function countryName(c){try{return new Intl.DisplayNames(['en'],{type:'region'}).of(c);}catch(e){return c;}}
+function stSample(days){
+  const perDay=[],t=new Date();let v=0,pv=0;
+  for(let i=days-1;i>=0;i--){const d=new Date(t-i*864e5).toLocaleDateString('en-CA');const x=Math.round(3+4*Math.abs(Math.sin(i*1.7))+(i%7===2?6:0));perDay.push({day:d,visitors:x,views:x*2});v+=x;pv+=x*2;}
+  return{sample:true,days,visitors:v,views:pv,perDay,since:perDay[0].day,
+    referrers:[{k:'instagram.com',n:Math.round(v*.38)},{k:'tiktok.com',n:Math.round(v*.21)},{k:'linkedin.com',n:Math.round(v*.09)},{k:'google.com',n:Math.round(v*.05)}],
+    pages:[{k:'resume',n:Math.round(pv*.42)},{k:'portfolio',n:Math.round(pv*.36)},{k:'contact',n:Math.round(pv*.12)},{k:'archive',n:Math.round(pv*.06)},{k:'retro',n:Math.round(pv*.04)}],
+    countries:[{k:'US',n:Math.round(v*.86)},{k:'CA',n:Math.round(v*.06)},{k:'GB',n:Math.round(v*.04)}],
+    devices:[{k:'phone',n:Math.round(v*.71)},{k:'computer',n:Math.round(v*.27)},{k:'tablet',n:Math.round(v*.02)}]};
+}
+function stList(id,rows,label){
+  const el=$(id);const max=Math.max(1,...rows.map(r=>r.n));
+  el.innerHTML=rows.length?rows.map(r=>`<li><s style="width:${Math.max(4,r.n/max*100)}%"></s><span>${esc(label(r.k))}</span><span>${fmtN(r.n)}</span></li>`).join(''):'<li class="none">Nothing yet</li>';
+}
+function stRender(d){
+  $('st-vis').textContent=fmtN(d.visitors);$('st-views').textContent=fmtN(d.views);
+  $('st-note').textContent=d.sample?'Sample numbers (preview only)':d.since?`Last ${d.days} days · counting since ${dayLabel(d.since)}`:'No visits counted yet. Numbers show up as people visit.';
+  /* one bar per day, empty days included */
+  const by={};(d.perDay||[]).forEach(r=>by[r.day]=r);
+  const end=d.today?new Date(d.today+'T12:00:00'):new Date();const all=[];
+  for(let i=d.days-1;i>=0;i--){const k=new Date(end-i*864e5).toLocaleDateString('en-CA');all.push(by[k]||{day:k,visitors:0,views:0});}
+  const max=Math.max(1,...all.map(r=>r.visitors));
+  const ch=$('st-chart');const tip=$('st-tip');
+  const say=r=>`${dayLabel(r.day)} · ${fmtN(r.visitors)} visitor${r.visitors===1?'':'s'} · ${fmtN(r.views)} page view${r.views===1?'':'s'}`;
+  ch.innerHTML=all.map((r,i)=>`<i data-i="${i}" class="${r.visitors?'':'zero'}"><b style="height:${r.visitors/max*100}%"></b></i>`).join('');
+  ch.onmouseover=e=>{const t=e.target.closest('i');if(t)tip.textContent=say(all[t.dataset.i]);};
+  ch.onmouseleave=()=>{tip.textContent=`${dayLabel(all[0].day)} to ${dayLabel(all[all.length-1].day)}. Point at a bar for that day.`;};
+  ch.onmouseleave();
+  ch.setAttribute('aria-label',`Visitors per day: ${fmtN(d.visitors)} over the last ${d.days} days`);
+  stList('st-refs',d.referrers||[],k=>ST_REFS[k]||k);
+  stList('st-pages',d.pages||[],k=>ST_PAGES[k]||k);
+  stList('st-countries',d.countries||[],countryName);
+  stList('st-devices',d.devices||[],k=>ST_DEV[k]||k);
+}
+async function stLoad(){
+  document.querySelectorAll('#st-range button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.d===stDays)));
+  if(!live){stRender(stSample(stDays));return;}
+  $('st-note').textContent='Loading…';
+  try{stRender(await api('/api/stats?days='+stDays));}
+  catch(err){$('st-note').textContent=err.status===401?'Your session ended. Unlock again to see visitors.':'Could not load visitor numbers. Try again in a minute.';}
+}
+$('b-stats').onclick=()=>{$('statsdlg').showModal();stLoad();};
+$('st-close').onclick=()=>$('statsdlg').close();
+$('st-range').onclick=e=>{const b=e.target.closest('button');if(b){stDays=+b.dataset.d;stLoad();}};
 
 /* Site details */
 const DF={name:'d-name',updated:'d-updated',bio1:'d-bio1',bio2:'d-bio2',email:'d-email',about:'d-about',worked:'d-worked'};

@@ -17,3 +17,9 @@ run_worker_first = true
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "tanner-hill-dodd-media"
+
+# Visitor stats (page views, no cookies). Shown in the editor's Stats panel.
+[[d1_databases]]
+binding = "DB"
+database_name = "tanner-portfolio-stats"
+database_id = "c86e8775-73d1-437c-ae40-76b4b51b99c6"
