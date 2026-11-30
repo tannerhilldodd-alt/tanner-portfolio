@@ -630,9 +630,9 @@ function route(){
   });
   clearTimeout(swapTimer);
   const enter=()=>{
-    VIEWS.filter(v=>v!==name).map(pg).forEach(m=>{m.hidden=true;m.classList.remove('view-out','view-in');m.querySelectorAll('video').forEach(v=>v.pause());});
+    VIEWS.filter(v=>v!==name).map(pg).forEach(m=>{m.hidden=true;m.classList.remove('view-out','view-in');m.querySelectorAll('video').forEach(v=>v.pause());m.querySelectorAll('.snd[aria-pressed="true"]').forEach(b=>setSound(b,false));});
     show.hidden=false;show.classList.remove('view-out','view-in');
-    scrollTo({top:0,behavior:'instant'});
+    {const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';scrollTo(0,0);de.style.scrollBehavior=sb;}
     if(!firstRoute){void show.offsetWidth;show.classList.add('view-in');}
     firstRoute=false;
     if(name==='work')show.querySelectorAll('.clip video,.hero video').forEach(v=>{if(v.getAttribute('src'))v.play().catch(()=>{});});
