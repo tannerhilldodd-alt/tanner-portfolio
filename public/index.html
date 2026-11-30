@@ -49,6 +49,7 @@ header nav{display:flex;gap:24px;font-size:13px;color:var(--mute)}
 header nav a{transition:color .2s}
 header nav a:hover,header nav a[aria-current="page"]{color:var(--ink)}
 header nav .game{display:inline-flex;align-self:center}
+header nav .game+.game{margin-left:-10px}
 header nav .game svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .updated{padding-block:0 18px;font-size:12px;color:var(--mute);line-height:1.4}
 
@@ -249,7 +250,8 @@ dialog.panel form{display:grid;gap:14px}
 @media (max-width:640px){
   :root{--gap:10px}
   header .inner{padding-block:16px}
-  header nav{gap:16px}
+  header nav{gap:14px}
+  header nav .game+.game{margin-left:-6px}
   .hero{aspect-ratio:var(--ratio);min-height:0;max-height:none}
   .hero::after{background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 70%)}
   .hero .title{left:14px;bottom:12px;right:52px}
@@ -268,6 +270,11 @@ dialog.panel form{display:grid;gap:14px}
   .bar{border-radius:16px;padding:10px}
   .v-meta span{display:block;margin:2px 0 0}
 }
+@media (max-width:430px){
+  header nav{gap:11px;font-size:12.5px}
+  header nav .game+.game{margin-left:-4px}
+}
+@media (max-width:375px){header nav{gap:8px;font-size:12px}header nav .game+.game{margin-left:-2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
 /* Drag and drop (editor only) */
 .drop-hint{position:fixed;inset:14px;z-index:60;display:none;place-items:center;border:2px dashed var(--ink);border-radius:6px;background:rgba(255,255,255,.72);pointer-events:none;font-size:18px;font-weight:500;color:var(--ink);text-align:center}
@@ -283,7 +290,7 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 <a class="skip" href="#work">Skip to portfolio</a>
 <header class="gut"><div class="inner">
   <a class="name" href="#" id="brand">Tanner Hill Dodd</a>
-  <nav aria-label="Main"><a href="#resume" data-view="resume">Resume</a><a href="#" data-view="work">Portfolio</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a></nav>
+  <nav aria-label="Main"><a href="#resume" data-view="resume">Resume</a><a href="#" data-view="work">Portfolio</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a><a class="game" href="/channels/" aria-label="Channel menu version of the site" title="Channel menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-22 12 12)"><rect x="8.6" y="1.8" width="6.8" height="20.4" rx="3.4"/><path d="M12 5v3.2M10.4 6.6h3.2"/><circle cx="12" cy="11.4" r="1.1"/><circle cx="12" cy="16.6" r=".45"/><circle cx="12" cy="18.7" r=".45"/></g></svg></a></nav>
 </div></header>
 
 <div class="gut"><div class="inner updated" id="updated">Last updated Nov 18, 2026</div></div>
