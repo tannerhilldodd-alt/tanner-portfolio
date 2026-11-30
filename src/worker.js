@@ -4,6 +4,8 @@ import * as logout from "./api/logout.js";
 import * as me from "./api/me.js";
 import * as content from "./api/content.js";
 import * as upload from "./api/upload.js";
+import * as hit from "./api/hit.js";
+import * as stats from "./api/stats.js";
 import * as files from "./files.js";
 
 const routes = {
@@ -12,6 +14,8 @@ const routes = {
   "/api/me": me,
   "/api/content": content,
   "/api/upload": upload,
+  "/api/hit": hit,
+  "/api/stats": stats,
 };
 const handlerName = (method) => "onRequest" + method.charAt(0) + method.slice(1).toLowerCase();
 

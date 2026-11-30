@@ -409,5 +409,6 @@ if(fine){
 addEventListener('resize',()=>{layout();if(open>=0){const R=mediaRect(),m=$('cmedia');m.style.width=R.w+'px';m.style.height=R.h+'px';$('cpanel').style.height=R.ph+'px';$('cnext').style.left=(L.W-48)+'px';$('cprev').style.top=$('cnext').style.top=R.h/2+'px';}});
 load();
 </script>
+<script>/* Visit counting, no cookies */try{if(/tannerdodd\.com$|workers\.dev$/.test(location.hostname)){const b=JSON.stringify({p:'channels',r:document.referrer});navigator.sendBeacon&&navigator.sendBeacon('/api/hit',b)||fetch('/api/hit',{method:'POST',body:b,keepalive:true}).catch(()=>{});}}catch(e){}</script>
 </body>
 </html>
