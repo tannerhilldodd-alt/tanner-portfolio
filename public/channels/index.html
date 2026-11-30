@@ -19,7 +19,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#ececec;color:var(--ink);font-family:var(--round);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-@media (pointer:fine){html.hand,html.hand *{cursor:none!important}}
+/* the drawn hand is the real system cursor, so it always tracks the mouse exactly */
+@media (pointer:fine){
+  html.hand,html.hand *{cursor:url(hand.png) 18 3,pointer!important;cursor:-webkit-image-set(url(hand.png) 1x,url(hand@2x.png) 2x) 18 3,pointer!important}
+  html.hand.down,html.hand.down *{cursor:url(hand-down.png) 18 3,pointer!important;cursor:-webkit-image-set(url(hand-down.png) 1x,url(hand-down@2x.png) 2x) 18 3,pointer!important}
+}
 button{font:inherit;color:inherit;background:none;border:0;outline:0}
 button:focus-visible{outline:none}
 
@@ -119,13 +123,6 @@ button:focus-visible{outline:none}
 .pill:active{transform:scale(.97)}
 #chan .arrow{transition:opacity .3s}
 
-/* ---------- hand cursor ---------- */
-#hand{position:fixed;left:0;top:0;z-index:50;width:44px;height:53px;pointer-events:none;display:none;will-change:transform;
-  filter:drop-shadow(2px 4px 3px rgba(0,0,0,.28));transform-origin:17.6px 3.3px}
-html.hand #hand{display:block}
-#hand svg{width:100%;height:100%;transform-origin:16px 3px;transition:transform .08s}
-#hand.down svg{transform:scale(.9)}
-
 #fade{position:fixed;inset:0;z-index:60;background:#fff;pointer-events:none;transition:opacity .8s ease .1s}
 #fade.gone{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -165,18 +162,6 @@ html.hand #hand{display:block}
   </defs>
 </svg>
 <div id="label"></div>
-<div id="hand" aria-hidden="true"><svg viewBox="0 0 40 48">
-  <g fill="#1d93cf" stroke="#1d93cf" stroke-width="3.4" stroke-linejoin="round">
-    <rect x="12" y="2.5" width="8" height="25" rx="4"/><rect x="19" y="14.5" width="7.4" height="13" rx="3.7"/><rect x="25.4" y="16.5" width="7" height="12" rx="3.5"/><rect x="31.2" y="19.5" width="6" height="10" rx="3"/>
-    <rect x="11" y="20" width="26.2" height="20" rx="8"/><rect x="4" y="21" width="9" height="15" rx="4.5" transform="rotate(-38 8.5 28.5)"/><rect x="15" y="37" width="19" height="8" rx="3"/>
-  </g>
-  <g fill="url(#hg)">
-    <rect x="12" y="2.5" width="8" height="25" rx="4"/><rect x="19" y="14.5" width="7.4" height="13" rx="3.7"/><rect x="25.4" y="16.5" width="7" height="12" rx="3.5"/><rect x="31.2" y="19.5" width="6" height="10" rx="3"/>
-    <rect x="11" y="20" width="26.2" height="20" rx="8"/><rect x="4" y="21" width="9" height="15" rx="4.5" transform="rotate(-38 8.5 28.5)"/><rect x="15" y="37" width="19" height="8" rx="3"/>
-  </g>
-  <path d="M19.6 26.5v-5M26 27.6v-4.6M31.8 28.4v-3.6M14 37.8h20" stroke="#9ccfe9" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-  <path d="M14.2 6.5v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
-</svg></div>
 <div id="fade"></div>
 
 <script>
@@ -256,7 +241,7 @@ function buildTiles(){
       b.setAttribute('aria-label',it.title);b.dataset.label=it.title+(it.sub?' · '+it.sub:'');
       if(it.type==='clip')b.innerHTML=`<span class="face"><video muted loop playsinline preload="metadata" ${it.poster?`poster="${esc(it.poster)}"`:''} src="${esc(it.src)}"></video><span class="cliptag">▶ Play</span></span>`;
       else b.innerHTML=`<span class="face"><span class="art ${it.cls}">${it.html}</span></span>`;
-      b.addEventListener('click',()=>openChan(i));
+      b.addEventListener('click',()=>{if(it.type==='clip'){openChan(i);start();}else go(it.href);});
     }
     s.appendChild(b);
   }
@@ -355,6 +340,7 @@ function stepChan(d){
   do{i=(i+d+ITEMS.length)%ITEMS.length;}while(!ITEMS[i]);
   if(cv)cv.pause();openChan(i,d);
 }
+function go(href){sfx.open();hideLabel();$('fade').classList.remove('gone');setTimeout(()=>location.href=href,420);}
 function start(){
   const it=ITEMS[open];if(!it)return;
   if(it.type!=='clip'){sfx.open();$('fade').classList.remove('gone');setTimeout(()=>location.href=it.href,420);return;}
@@ -362,6 +348,8 @@ function start(){
   $('c-start').textContent='Restart';$('chan').classList.add('watching');poke();
 }
 function poke(){const ch=$('chan');ch.classList.remove('idle');clearTimeout(idleT);if(ch.classList.contains('watching'))idleT=setTimeout(()=>ch.classList.add('idle'),2200);}
+/* coming back with the browser's Back button: lift the white fade again */
+addEventListener('pageshow',e=>{if(e.persisted)$('fade').classList.add('gone');});
 $('c-menu').onclick=closeChan;$('c-start').onclick=start;
 $('cprev').onclick=()=>stepChan(-1);$('cnext').onclick=()=>stepChan(1);
 $('chan').addEventListener('pointermove',poke);
@@ -393,7 +381,7 @@ let wheelT=0;
 $('stage').addEventListener('wheel',e=>{const v=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(v)<10||Date.now()-wheelT<550)return;wheelT=Date.now();setPage(page+(v>0?1:-1));},{passive:true});
 
 /* ---------- hand cursor, hover highlight and name bubble ---------- */
-let hx=-100,hy=-100,rot=-8,vx=0,hot=null;
+let hot=null;
 const HOT='.tile:not(.empty),.arrow.on,.round,.pill';
 function hideLabel(){$('label').classList.remove('on');}
 function setHot(el,x,y){
@@ -406,13 +394,14 @@ function setHot(el,x,y){
 }
 if(fine){
   document.documentElement.classList.add('hand');
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;vx=vx*.7+(e.clientX-hx)*.3;hx=e.clientX;hy=e.clientY;
-    const el=document.elementFromPoint(hx,hy);setHot(el&&el.closest(HOT),hx,hy);});
-  addEventListener('pointerdown',()=>$('hand').classList.add('down'));
-  addEventListener('pointerup',()=>$('hand').classList.remove('down'));
-  document.addEventListener('mouseleave',()=>{hx=hy=-200;setHot(null,0,0);});
-  (function loop(){vx*=.9;const target=-8+Math.max(-14,Math.min(14,vx*1.1));rot+=(target-rot)*.18;
-    $('hand').style.transform=`translate(${hx-16*1.1}px,${hy-3*1.1}px) rotate(${rot}deg)`;requestAnimationFrame(loop);})();
+  const H=document.documentElement;
+  const track=e=>{if(e.pointerType==='touch')return;const el=document.elementFromPoint(e.clientX,e.clientY);setHot(el&&el.closest(HOT),e.clientX,e.clientY);};
+  addEventListener('pointermove',track,{passive:true});
+  addEventListener('pointerdown',e=>{H.classList.add('down');track(e);});
+  addEventListener('pointerup',()=>H.classList.remove('down'));
+  addEventListener('pointercancel',()=>H.classList.remove('down'));
+  addEventListener('blur',()=>H.classList.remove('down'));
+  document.addEventListener('mouseleave',()=>setHot(null,0,0));
 }else{
   document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest(HOT);if(hot)hot.classList.remove('hot');hot=null;});
 }

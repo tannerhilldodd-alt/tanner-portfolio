@@ -321,6 +321,7 @@ function place(el,k){
   el.style.filter=k>0?`brightness(${1-k*.025})`:'';
 }
 function layout(first){
+  if(!CH.length)return;
   measure();
   /* channel names: current at the base, earlier ones stacked above and fading */
   const sizes=[1,.76,.6,.5,.42,.36],ops=[1,.88,.62,.42,.27,.15];
@@ -384,7 +385,10 @@ $('chans').addEventListener('click',e=>{const b=e.target.closest('.chan');if(b&&
 $('rows').addEventListener('click',e=>{
   const el=e.target.closest('.tile');if(!el)return;
   const j=+el.dataset.j,i=+el.dataset.i;if(j!==cur)return;
-  if(i===sel[cur])activate();else{const d=i-sel[cur];sel[cur]=i;sfx.tile(d);layout();}
+  /* one click opens a tile, even when it isn't the selected one yet */
+  const t=CH[cur].tiles[i];
+  if(i!==sel[cur]){const d=i-sel[cur];sel[cur]=i;layout();if(t&&t.type==='profile'){sfx.tile(d);return;}}
+  activate();
 });
 addEventListener('wheel',e=>{
   if($('player').classList.contains('on'))return;
