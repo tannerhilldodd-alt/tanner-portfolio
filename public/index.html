@@ -211,12 +211,6 @@ dialog.panel form{display:grid;gap:14px}
 .res-links a:hover,.res-item a.t:hover{text-decoration:underline;text-underline-offset:4px}
 .res-links a.pdf{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:-5px 0}
 .res-links a.pdf:hover{border-color:var(--mute);text-decoration:none}
-.res-port{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;max-width:720px}
-.res-port a{display:block;position:relative;aspect-ratio:var(--ratio);overflow:hidden;background:var(--soft)}
-.res-port video,.res-port img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.res-port a:hover video{transform:scale(1.03)}
-.res-more{display:inline-block;margin-top:14px;font-size:14px}
-.res-more:hover{text-decoration:underline;text-underline-offset:4px}
 .res-list{display:grid;gap:26px}
 .res-item{display:grid;gap:4px}
 .res-item .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;font-size:16px;color:var(--ink)}
@@ -227,18 +221,21 @@ dialog.panel form{display:grid;gap:14px}
 .res-item .sub{font-size:14px;color:var(--mute)}
 .res-item p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#333;white-space:pre-line;max-width:62ch}
 .view-in .res>*{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
-/* Resume editor */
-#resdlg{width:min(760px,calc(100vw - 32px))}
-.r-sec{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}
-.r-head{display:flex;gap:8px;align-items:end}
-.r-head .field{flex:1}
-.r-item{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
-.r-ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.r-ctl button,.r-add{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
-.r-ctl button:hover,.r-add:hover{box-shadow:inset 0 0 0 1px var(--mute)}
-.r-ctl button.danger{color:var(--warn)}
-.r-add{justify-self:start}
-.field textarea.short{min-height:64px}
+/* Resume, editing on the page */
+.editing [data-rk]{outline:1px dashed #d4d4d4;outline-offset:3px;border-radius:2px;cursor:text;min-width:2ch;display:inline-block}
+.editing p[data-rk],.editing .res-intro[data-rk]{display:block}
+.editing [data-rk]:hover{outline-color:var(--mute)}
+.editing [data-rk]:focus{outline:1px solid var(--ink)}
+[data-rk]:empty::before{content:attr(data-ph);color:#c4c4c4}
+.r-tools{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}
+.editing .r-tools{display:flex}
+.r-tools button,.r-tools input{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.r-tools button:hover{box-shadow:inset 0 0 0 1px var(--mute)}
+.r-tools button.danger{color:var(--warn)}
+.r-tools input{cursor:text;font-weight:400;min-width:0;flex:1 1 220px;max-width:360px}
+.r-tools input:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.r-add-sec{display:none}
+.editing .r-add-sec{display:grid}
 
 @media (max-width:760px){
   .res-row{grid-template-columns:minmax(0,1fr)}
@@ -329,7 +326,6 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 <div class="bar" id="bar" role="toolbar" aria-label="Editor">
   <span class="state" id="state">Editing</span>
   <button class="btn ghost" type="button" id="b-details">Site details</button>
-  <button class="btn ghost" type="button" id="b-resume">Resume</button>
   <button class="btn ghost" type="button" id="b-date">Set date to today</button>
   <button class="btn ghost" type="button" id="b-discard">Discard</button>
   <button class="btn" type="button" id="b-save">Save changes</button>
@@ -382,18 +378,6 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
   </form>
 </dialog>
 
-<dialog class="panel" id="resdlg">
-  <form id="res-form">
-    <div><h2>Resume</h2><span class="note">Each entry can have a link, which makes its title clickable. Leave any field empty to hide it. Press Save changes afterwards to publish.</span></div>
-    <label class="field" for="r-intro">Intro<textarea id="r-intro" maxlength="1200" placeholder="A few sentences at the top of the resume"></textarea></label>
-    <div class="field">Resume PDF (optional, adds a download button)
-      <div class="pic"><a id="r-pdf-link" target="_blank" rel="noopener" hidden>Current PDF ↗</a><button class="btn ghost" type="button" id="r-pdf-set">Upload PDF</button><button class="btn ghost" type="button" id="r-pdf-clear" hidden>Remove</button></div>
-    </div>
-    <div id="r-secs" style="display:grid;gap:14px"></div>
-    <button class="r-add" type="button" id="r-addsec">+ Add a section</button>
-    <div class="row"><button class="btn ghost" type="button" id="res-cancel">Cancel</button><button class="btn" type="submit">Done</button></div>
-  </form>
-</dialog>
 <input type="file" id="pdf-picker" accept="application/pdf" hidden>
 
 <script>
@@ -562,42 +546,40 @@ function render(){
 
 /* ---------- Resume ---------- */
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(/^(https?:|mailto:|\/|#)/i.test(u))return u;if(/^[\w.-]+\.[a-z]{2,}/i.test(u))return'https://'+u;return'';};
+const CE=(()=>{try{const d=document.createElement('div');d.contentEditable='plaintext-only';return d.contentEditable==='plaintext-only'?'plaintext-only':'true';}catch(e){return 'true';}})();
 function renderResume(){
-  const c=content,r=c.resume||{sections:[]},el=$('res');el.innerHTML='';
-  const row=(label,inner)=>{const d=document.createElement('section');d.className='res-row';d.innerHTML=`<h2>${esc(label)}</h2><div>${inner}</div>`;el.appendChild(d);return d;};
-  /* Intro and links */
-  const links=[];
+  const c=content,r=c.resume||(c.resume={intro:'',pdf:'',sections:[]}),el=$('res');el.innerHTML='';
+  const E=editing;
+  /* Editable text: shown as plain text normally, typed into directly when unlocked */
+  const ed=(tag,cls,key,val,ph,extra='')=>(!E&&!val)?'':`<${tag} class="${cls}"${E?` contenteditable="${CE}" spellcheck="true" data-rk="${key}" data-ph="${esc(ph)}"`:''}${extra}>${esc(val)}</${tag}>`;
+  const row=(labelHtml,inner)=>{const d=document.createElement('section');d.className='res-row';d.innerHTML=`<h2>${labelHtml}</h2><div>${inner}</div>`;el.appendChild(d);return d;};
+  /* Intro, with a link to the portfolio first */
+  const links=['<a href="#">Portfolio →</a>'];
   if(r.pdf)links.push(`<a class="pdf" href="${esc(safeUrl(r.pdf))}" target="_blank" rel="noopener">Download PDF ↓</a>`);
   if(c.email)links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
   [['LinkedIn',c.socials.linkedin],['Instagram',c.socials.instagram],['TikTok',c.socials.tiktok]].forEach(([l,u])=>{if(u)links.push(`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${l} ↗</a>`);});
-  row('About',`${r.intro?`<p class="res-intro">${esc(r.intro)}</p>`:`<p class="res-intro">${esc(c.bio1)} ${esc(c.bio2)}</p>`}${links.length?`<div class="res-links">${links.join('')}</div>`:''}`);
-  /* Portfolio at the top, linking to the Work page */
-  if(c.clips.length){
-    const d=row('Portfolio','<div class="res-port"></div><a class="res-more" href="#">See all work →</a>');
-    const g=d.querySelector('.res-port');
-    c.clips.slice(0,3).forEach((clip,i)=>{
-      const a=document.createElement('a');a.href='#';a.setAttribute('aria-label',(clip.title||'Clip '+(i+1))+'. See all work');
-      const v=videoEl(clip,false);a.appendChild(v);g.appendChild(a);
-    });
-  }
+  const intro=E||r.intro?ed('p','res-intro','intro',r.intro,'A few sentences about you'):`<p class="res-intro">${esc(c.bio1)} ${esc(c.bio2)}</p>`;
+  row('About',`${intro}<div class="res-links">${links.join('')}</div>${E?`<div class="r-tools"><button type="button" data-r="pdf">${r.pdf?'Replace PDF':'Upload resume PDF'}</button>${r.pdf?'<button type="button" class="danger" data-r="pdfdel">Remove PDF</button>':''}</div>`:''}`);
   /* Sections */
-  (r.sections||[]).forEach(sec=>{
-    const items=(sec.items||[]).filter(it=>it.title||it.sub||it.text||it.when);
-    if(!items.length&&!sec.title)return;
-    row(sec.title||'',`<div class="res-list">${items.map(it=>{
-      const u=safeUrl(it.url);
-      const t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
-      return `<div class="res-item"><div class="hd">${t}${it.when?`<span class="when">${esc(it.when)}</span>`:''}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.text?`<p>${esc(it.text)}</p>`:''}</div>`;
-    }).join('')}</div>`);
+  const S=r.sections||[];
+  S.forEach((sec,si)=>{
+    const items=sec.items||[];
+    const shown=E?items:items.filter(it=>it.title||it.sub||it.text||it.when);
+    if(!E&&!shown.length&&!sec.title)return;
+    const label=E?ed('span','','s.'+si+'.title',sec.title,'Section name'):esc(sec.title||'');
+    const body=shown.map((it,ii)=>{
+      const k=`s.${si}.${ii}.`,u=safeUrl(it.url);
+      let t;
+      if(E)t=ed('span','t',k+'title',it.title,'Title');
+      else t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
+      const tools=E?`<div class="r-tools"><input type="url" data-rl="${si}.${ii}" value="${esc(it.url)}" placeholder="Link (optional), makes the title clickable" aria-label="Link">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<items.length-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove</button></div>`:'';
+      return `<div class="res-item"><div class="hd">${t}${ed('span','when',k+'when',it.when,'Dates')}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${ed('p','',k+'text',it.text,'Description')}${tools}</div>`;
+    }).join('');
+    const stools=E?`<div class="r-tools"><button type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>${si>0?`<button type="button" data-r="sup" data-s="${si}">Move section up</button>`:''}${si<S.length-1?`<button type="button" data-r="sdown" data-s="${si}">Move section down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div>`:'';
+    row(label,`<div class="res-list">${body}</div>${stools}`);
   });
-  /* Portfolio tiles play silently while on screen */
-  el.querySelectorAll('.res-port a').forEach(a=>resPlayer?resPlayer.observe(a):a.querySelector('video').play().catch(()=>{}));
+  if(E){const d=row('','<div class="r-tools"><button type="button" data-r="sadd">+ Add a section</button></div>');d.classList.add('r-add-sec');}
 }
-const resPlayer='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
-  const v=e.target.querySelector('video');if(!v)return;
-  if(e.isIntersecting&&!$('page-resume').hidden){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();
-}),{threshold:.15}):null;
-
 /* ---------- Sound ---------- */
 function setSound(btn,on){
   btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
@@ -649,7 +631,6 @@ function route(){
     scrollTo({top:0,behavior:'instant'});
     if(!firstRoute){void show.offsetWidth;show.classList.add('view-in');}
     firstRoute=false;
-    if(name==='resume'&&resPlayer)show.querySelectorAll('.res-port a').forEach(a=>{resPlayer.unobserve(a);resPlayer.observe(a);});
     if(name==='work')show.querySelectorAll('.clip video,.hero video').forEach(v=>{if(v.getAttribute('src'))v.play().catch(()=>{});});
   };
   if(firstRoute||!hide.length){enter();return;}
@@ -712,6 +693,7 @@ function markDirty(){
 function setEditing(on){
   editing=on;document.body.classList.toggle('editing',on);
   $('lock').setAttribute('aria-label',on?'Lock editor':'Edit site');
+  renderResume();
   markDirty();
 }
 function monthYear(){return new Date().toLocaleDateString('en-US',{month:'short',year:'numeric'});}
@@ -740,6 +722,7 @@ $('b-out').onclick=lockUp;
 $('b-discard').onclick=()=>{content=clone(saved);render();toast('Changes discarded');};
 $('b-date').onclick=()=>{content.updated=today();render();};
 $('b-save').onclick=async()=>{
+  tidyResume();
   if(!live){saved=clone(content);markDirty();toast('Preview mode: nothing was saved to the live site');return;}
   const b=$('b-save');b.disabled=true;b.textContent='Saving…';
   try{
@@ -777,73 +760,60 @@ $('details-form').addEventListener('submit',e=>{
   $('details').close();render();
 });
 
-/* Resume editor */
-let rDraft=null;
-const RF=[['title','Title','For example: Videographer, or a project name'],['url','Link (optional)','https://…  makes the title clickable'],['sub','Second line (optional)','Company, client, school or place'],['when','Dates (optional)','2024 to now']];
-function drawResEditor(){
-  const box=$('r-secs');box.innerHTML='';
-  rDraft.sections.forEach((sec,si)=>{
-    const d=document.createElement('div');d.className='r-sec';
-    const n=rDraft.sections.length;
-    d.innerHTML=`<div class="r-head"><label class="field">Section title<input data-s="${si}" data-k="title" value="${esc(sec.title)}" maxlength="60"></label>
-      <div class="r-ctl">${si>0?`<button type="button" data-r="sup" data-s="${si}">Move up</button>`:''}${si<n-1?`<button type="button" data-r="sdown" data-s="${si}">Move down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div></div>`;
-    (sec.items||[]).forEach((it,ii)=>{
-      const m=sec.items.length;
-      const w=document.createElement('div');w.className='r-item';
-      w.innerHTML=`<div class="grid2">${RF.map(([k,l,ph])=>`<label class="field">${l}<input data-s="${si}" data-i="${ii}" data-k="${k}" value="${esc(it[k])}" placeholder="${esc(ph)}" maxlength="${k==='url'?400:140}"></label>`).join('')}</div>
-        <label class="field">Description (optional)<textarea class="short" data-s="${si}" data-i="${ii}" data-k="text" maxlength="800">${esc(it.text)}</textarea></label>
-        <div class="r-ctl">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<m-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove entry</button></div>`;
-      d.appendChild(w);
-    });
-    d.insertAdjacentHTML('beforeend',`<button class="r-add" type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>`);
-    box.appendChild(d);
-  });
-  const l=$('r-pdf-link');l.hidden=!rDraft.pdf;if(rDraft.pdf)l.href=rDraft.pdf;
-  $('r-pdf-clear').hidden=!rDraft.pdf;$('r-pdf-set').textContent=rDraft.pdf?'Replace PDF':'Upload PDF';
+function tidyResume(){const r=content.resume;if(!r)return;r.sections=(r.sections||[]).map(sec=>({title:(sec.title||'').trim(),items:(sec.items||[]).filter(it=>Object.keys(it).some(k=>it[k]))})).filter(sec=>sec.title||sec.items.length);renderResume();}
+/* Resume editor: type straight onto the page while unlocked */
+function rSet(key,val){
+  const p=key.split('.'),r=content.resume;
+  if(p[0]==='intro')r.intro=val;
+  else if(p.length===3)r.sections[+p[1]].title=val;
+  else{const it=r.sections[+p[1]].items[+p[2]];if(val)it[p[3]]=val;else delete it[p[3]];}
+  markDirty();
 }
-$('b-resume').onclick=()=>{
-  rDraft=clone(content.resume||{intro:'',pdf:'',sections:[]});
-  $('r-intro').value=rDraft.intro||'';drawResEditor();$('resdlg').showModal();
-  if(location.hash!=='#resume')location.hash='#resume';
-};
-$('res-cancel').onclick=()=>$('resdlg').close();
-$('r-secs').addEventListener('input',e=>{
-  const t=e.target;if(!t.dataset||t.dataset.k===undefined)return;
-  const sec=rDraft.sections[+t.dataset.s];
-  if(t.dataset.i===undefined)sec[t.dataset.k]=t.value;else sec.items[+t.dataset.i][t.dataset.k]=t.value;
+const resEl=$('res');
+resEl.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.rk){const v=t.innerText.replace(/ /g,' ').replace(/\n{3,}/g,'\n\n').trim();rSet(t.dataset.rk,v);if(!v&&t.innerHTML!=='')t.innerHTML='';return;}
+  if(t.dataset&&t.dataset.rl){const [si,ii]=t.dataset.rl.split('.').map(Number);const it=content.resume.sections[si].items[ii];const v=t.value.trim();if(v)it.url=v;else delete it.url;markDirty();}
 });
-$('r-secs').addEventListener('click',e=>{
-  const b=e.target.closest('[data-r]');if(!b)return;
-  const S=rDraft.sections,si=+b.dataset.s,ii=+b.dataset.i,I=S[si]&&S[si].items;
+resEl.addEventListener('paste',e=>{
+  const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;
+  e.preventDefault();const txt=(e.clipboardData||window.clipboardData).getData('text');
+  document.execCommand('insertText',false,txt);
+});
+resEl.addEventListener('keydown',e=>{
+  const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;
+  /* Only the intro and descriptions can have line breaks */
+  if(e.key==='Enter'&&!/(^intro$|\.text$)/.test(t.dataset.rk)){e.preventDefault();t.blur();}
+});
+resEl.addEventListener('click',e=>{
+  if(editing&&e.target.closest('a')&&!e.target.closest('[data-r]')){e.preventDefault();return;}
+  const b=e.target.closest('[data-r]');if(!b||!editing)return;
+  const S=content.resume.sections,si=+b.dataset.s,ii=+b.dataset.i,I=S[si]&&S[si].items;
+  let focus=null;
   switch(b.dataset.r){
     case 'sup':[S[si-1],S[si]]=[S[si],S[si-1]];break;
     case 'sdown':[S[si+1],S[si]]=[S[si],S[si+1]];break;
     case 'sdel':
       if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.confirm='';b.textContent='Remove section';},3000);return;}
       S.splice(si,1);break;
+    case 'sadd':S.push({title:'',items:[{}]});focus=`s.${S.length-1}.title`;break;
     case 'iup':[I[ii-1],I[ii]]=[I[ii],I[ii-1]];break;
     case 'idown':[I[ii+1],I[ii]]=[I[ii],I[ii+1]];break;
     case 'idel':I.splice(ii,1);break;
-    case 'iadd':I.push({title:''});drawResEditor();{const f=$('r-secs').querySelectorAll(`input[data-s="${si}"][data-k="title"][data-i]`);if(f.length)f[f.length-1].focus();}return;
+    case 'iadd':I.push({});focus=`s.${si}.${I.length-1}.title`;break;
+    case 'pdf':$('pdf-picker').value='';$('pdf-picker').click();return;
+    case 'pdfdel':content.resume.pdf='';break;
   }
-  drawResEditor();
+  renderResume();markDirty();
+  if(focus){const f=resEl.querySelector(`[data-rk="${focus}"]`);if(f)f.focus();}
 });
-$('r-addsec').onclick=()=>{rDraft.sections.push({title:'',items:[{title:''}]});drawResEditor();const f=$('r-secs').querySelectorAll('input[data-k="title"]:not([data-i])');if(f.length)f[f.length-1].focus();};
-$('r-pdf-set').onclick=()=>{$('pdf-picker').value='';$('pdf-picker').click();};
-$('r-pdf-clear').onclick=()=>{rDraft.pdf='';drawResEditor();};
 $('pdf-picker').addEventListener('change',async()=>{
   const f=$('pdf-picker').files[0];if(!f)return;
   if(f.size>20*1024*1024){toast('That PDF is over 20 MB. Use a smaller one');return;}
-  const b=$('r-pdf-set');b.textContent='Uploading…';b.disabled=true;
-  try{rDraft.pdf=live?await uploadWithProgress(f,f.name.replace(/\.pdf$/i,'')+'.pdf'):URL.createObjectURL(f);}
+  toast('Uploading PDF…');
+  try{content.resume.pdf=live?await uploadWithProgress(f,f.name.replace(/\.pdf$/i,'')+'.pdf'):URL.createObjectURL(f);toast('PDF added. Press Save changes to publish');}
   catch(e){toast('PDF upload failed. Try again');}
-  b.disabled=false;drawResEditor();
-});
-$('res-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  rDraft.intro=$('r-intro').value.trim();
-  rDraft.sections=rDraft.sections.map(sec=>({title:(sec.title||'').trim(),items:(sec.items||[]).map(it=>{const o={};for(const k of ['title','url','sub','when','text']){const v=(it[k]||'').trim();if(v)o[k]=v;}return o;}).filter(o=>Object.keys(o).length)})).filter(sec=>sec.title||sec.items.length);
-  content.resume=rDraft;$('resdlg').close();render();
+  renderResume();markDirty();
 });
 
 /* Clip details */
