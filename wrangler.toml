@@ -2,6 +2,12 @@ name = "tanner-portfolio"
 main = "src/worker.js"
 compatibility_date = "2024-09-23"
 
+# Custom domain (tannerdodd.com is registered at GoDaddy, DNS on Cloudflare)
+routes = [
+  { pattern = "tannerdodd.com", custom_domain = true },
+  { pattern = "www.tannerdodd.com", custom_domain = true }
+]
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
