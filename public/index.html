@@ -203,25 +203,28 @@ dialog.panel form{display:grid;gap:14px}
 .demo{font-size:12px;color:var(--mute);margin:0}
 
 /* Resume */
-.res{display:grid;gap:clamp(40px,6vw,72px);padding-block:8px clamp(24px,4vw,40px)}
-.res-row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,720px);gap:12px clamp(24px,5vw,72px);align-items:start}
-.res-row>h2{margin:0;font-size:13px;font-weight:500;color:var(--mute);padding-top:3px}
-.res-intro{margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.45;font-weight:300;letter-spacing:-.005em;white-space:pre-line}
-.res-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px}
-.res-links a:hover,.res-item a.t:hover{text-decoration:underline;text-underline-offset:4px}
-.res-links a.pdf{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:-5px 0}
-.res-links a.pdf:hover{border-color:var(--mute);text-decoration:none}
-.res-list{display:grid;gap:26px}
-.res-item{display:grid;gap:4px}
-.res-item .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;font-size:16px;color:var(--ink)}
+.res{display:grid;gap:clamp(64px,9vw,104px);max-width:640px;padding-block:clamp(32px,6vw,72px) clamp(32px,5vw,56px)}
+.res-row{display:grid;gap:clamp(22px,3vw,30px)}
+.res-row>h2{margin:0;font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.005em}
+.res-row>h2:empty{display:none}
+.res-intro{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.5;font-weight:300;letter-spacing:-.005em;white-space:pre-line}
+.res-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--mute)}
+.res-links a{transition:color .2s}
+.res-links a:hover{color:var(--ink)}
+.res-item a.t:hover{text-decoration:underline;text-underline-offset:4px}
+.res-links a.pdf{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:-5px 0}
+.res-links a.pdf:hover{border-color:var(--mute)}
+.res-list{display:grid;gap:clamp(36px,4.5vw,48px)}
+.res-item{display:grid;gap:3px}
+.res-item .when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.res-item .hd{font-size:17px;color:var(--ink);letter-spacing:-.005em}
 .res-item .t{font-weight:500}
-.res-item a.t .arr{color:var(--mute);font-weight:400;margin-left:4px;transition:color .2s}
+.res-item a.t .arr{color:var(--mute);font-weight:400;margin-left:5px;transition:color .2s}
 .res-item a.t:hover .arr{color:var(--ink)}
-.res-item .when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.res-item .sub{font-size:14px;color:var(--mute)}
+.res-item .sub{font-size:15px;color:var(--mute)}
 .res-item p .ln{display:block}
-.res-item p .ln+.ln{margin-top:7px}
-.res-item p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#333;white-space:pre-line;max-width:62ch}
+.res-item p .ln+.ln{margin-top:8px}
+.res-item p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#3a3a3a;white-space:pre-line}
 .view-in .res>*{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
 /* Resume, editing on the page */
 .editing [data-rk]{outline:1px dashed #d4d4d4;outline-offset:3px;border-radius:2px;cursor:text;min-width:2ch;display:inline-block}
@@ -240,7 +243,6 @@ dialog.panel form{display:grid;gap:14px}
 .editing .r-add-sec{display:grid}
 
 @media (max-width:760px){
-  .res-row{grid-template-columns:minmax(0,1fr)}
   .about{grid-template-columns:minmax(0,1fr)}
   .about .portrait{max-width:320px}
 }
@@ -402,7 +404,7 @@ const DEFAULT_CONTENT = {
     {src:"media/clip-02.mp4", poster:"media/clip-02.jpg"}
   ],
   archive:[],
-  resume:{"intro": "I'm a videographer for Clemson University Athletics Creative Solutions and the founder of Tannerfilmedthat, a photo and video business with 400+ clients. I study Packaging Science at Clemson and like work that feels cinematic: clean frames, real moments and fast turnarounds.", "pdf": "", "sections": [{"title": "Experience", "items": [{"title": "Videographer, Creative Video Production", "sub": "Clemson University Athletics, Creative Solutions", "when": "May 2026 to now", "text": "Shot and edited 35+ games and events across all Clemson Athletics sports in the first 7 months, working 25 hours a week alongside a full course load.\nDeliver 1 to 3 edits per game plus a weekly social project: highlights, hype videos, recaps and player features for Clemson's official social channels.\nTurn around game-day edits in as little as 35 minutes from the final whistle.\nTrain newer student videographers on shooting and editing workflows."}, {"title": "Tannerfilmedthat", "url": "https://www.instagram.com/tannerfilmedthat/", "sub": "Founder, freelance photographer and videographer", "when": "2022 to now", "text": "Built a freelance photo and video business serving 400+ clients and generating $25,000+ in revenue, handling all pricing, contracts and invoicing.\nProvided media coverage for every team and player at an Adidas 3SSB basketball tournament. Other clients include Charlotte FC and recording artists Dylan Gossett and The 502s.\nGrew an audience of 24,000+ followers (15,400 TikTok, 8,800 Instagram) with 15M+ views in the past 12 months.\nDesigned and sold $4,000+ of photo-editing presets through Gumroad."}, {"title": "Sports photographer", "sub": "GMFlo", "when": "Aug 2025 to Feb 2026", "text": "Photographed 15+ Clemson football and basketball games, publishing 1 to 2 articles per game.\nEarned media credentials for Syracuse vs. Clemson and the Pinstripe Bowl (Clemson vs. Penn State)."}]}, {"title": "Leadership", "items": [{"title": "Chief Marketing Officer", "sub": "Chapter Room", "when": "Jul 2026 to now", "text": "Lead marketing on a 9-person team building Chapter Room, a free iOS app for fraternity and sorority chapter operations (pre-launch).\nSecured onboarding with Acacia Fraternity's national headquarters ahead of launch."}, {"title": "Founder, athletics and news social media", "sub": "Fort Mill High School Student Media", "when": "2023 to 2025", "text": "Launched the school's athletics and news social media accounts and ran them solo through graduation. Trained the student successors who now run them for thousands of followers."}]}, {"title": "Education", "items": [{"title": "Clemson University", "sub": "B.S. Packaging Science · GPA 3.94", "when": "Expected May 2029", "text": "President's List (Fall 2025), Dean's List (Spring 2026), SC LIFE Scholarship, Clemson Athletics Creative Solutions scholarship.\nPackaging Science Club."}]}, {"title": "Awards", "items": [{"title": "3rd place, Medical Photography", "sub": "HOSA South Carolina State Competition", "when": "2023"}]}, {"title": "Skills", "items": [{"title": "Software", "text": "Adobe Creative Cloud, 6+ years (Premiere Pro, After Effects, Photoshop, Illustrator, Lightroom, InDesign); Final Cut Pro, DaVinci Resolve, CapCut, Canva."}, {"title": "Production", "text": "Photography and videography, live-event shooting, fast-turnaround editing, camera rigs and external monitoring (Sony a7R IV), drone footage."}, {"title": "Content and business", "text": "Short-form video strategy, Instagram and TikTok analytics, client pricing and contracts, digital product sales."}]}]}
+  resume:{"intro": "I study Packaging Science at Clemson University, where I'm also a videographer for Clemson Athletics Creative Solutions. On the side I run Tannerfilmedthat, a photo and video business with 400+ clients.", "pdf": "", "sections": [{"title": "Education", "items": [{"when": "Expected May 2029", "title": "Clemson University", "sub": "B.S. Packaging Science · GPA 3.94", "text": "President's List, Dean's List and SC LIFE Scholarship. Member of the Packaging Science Club."}]}, {"title": "Experience", "items": [{"when": "May 2026 – Present", "title": "Clemson Athletics Creative Solutions", "sub": "Videographer", "text": "Shoot and edit games and events across every Clemson sport: highlights, hype videos and recaps for the official channels, sometimes out within 35 minutes of the final whistle."}, {"when": "2022 – Present", "title": "Tannerfilmedthat", "url": "https://www.instagram.com/tannerfilmedthat/", "sub": "Founder", "text": "A freelance photo and video business with 400+ clients, including Charlotte FC, Dylan Gossett and The 502s, and an audience of 24,000+ followers."}, {"when": "Aug 2025 – Feb 2026", "title": "GMFlo", "sub": "Sports photographer", "text": "Photographed 15+ Clemson football and basketball games, with media credentials for the Pinstripe Bowl."}]}, {"title": "Leadership", "items": [{"when": "Jul 2026 – Present", "title": "Chapter Room", "sub": "Chief Marketing Officer", "text": "Lead marketing on a 9-person team building a free iOS app for fraternity and sorority chapters."}, {"when": "2023 – 2025", "title": "Fort Mill High School Student Media", "sub": "Founder", "text": "Started the school's athletics and news social accounts and ran them through graduation."}]}, {"title": "Awards", "items": [{"when": "2023", "title": "HOSA South Carolina State Competition", "sub": "3rd place, Medical Photography"}]}, {"title": "Skills", "items": [{"title": "Software", "text": "Premiere Pro, After Effects, Photoshop, Illustrator, Lightroom, InDesign, DaVinci Resolve, Final Cut Pro"}, {"title": "Production", "text": "Live events, fast-turnaround editing, Sony a7R IV, drone"}]}]}
 };
 
 const $=id=>document.getElementById(id);
@@ -541,7 +543,7 @@ function renderResume(){
   if(c.email)links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
   [['LinkedIn',c.socials.linkedin],['Instagram',c.socials.instagram],['TikTok',c.socials.tiktok]].forEach(([l,u])=>{if(u)links.push(`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${l} ↗</a>`);});
   const intro=E||r.intro?ed('p','res-intro','intro',r.intro,'A few sentences about you'):`<p class="res-intro">${esc(c.bio1)} ${esc(c.bio2)}</p>`;
-  row('About',`${intro}<div class="res-links">${links.join('')}</div>${E?`<div class="r-tools"><button type="button" data-r="pdf">${r.pdf?'Replace PDF':'Upload resume PDF'}</button>${r.pdf?'<button type="button" class="danger" data-r="pdfdel">Remove PDF</button>':''}</div>`:''}`);
+  row('',`${intro}<div class="res-links">${links.join('')}</div>${E?`<div class="r-tools"><button type="button" data-r="pdf">${r.pdf?'Replace PDF':'Upload resume PDF'}</button>${r.pdf?'<button type="button" class="danger" data-r="pdfdel">Remove PDF</button>':''}</div>`:''}`);
   /* Sections */
   const S=r.sections||[];
   S.forEach((sec,si)=>{
@@ -555,7 +557,7 @@ function renderResume(){
       if(E)t=ed('span','t',k+'title',it.title,'Title');
       else t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
       const tools=E?`<div class="r-tools"><input type="url" data-rl="${si}.${ii}" value="${esc(it.url)}" placeholder="Link (optional), makes the title clickable" aria-label="Link">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<items.length-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove</button></div>`:'';
-      return `<div class="res-item"><div class="hd">${t}${ed('span','when',k+'when',it.when,'Dates')}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${E?ed('p','',k+'text',it.text,'Description'):(it.text?`<p>${it.text.split(/\n+/).map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p>`:'')}${tools}</div>`;
+      return `<div class="res-item">${ed('div','when',k+'when',it.when,'Dates')}<div class="hd">${t}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${E?ed('p','',k+'text',it.text,'Description'):(it.text?`<p>${it.text.split(/\n+/).map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p>`:'')}${tools}</div>`;
     }).join('');
     const stools=E?`<div class="r-tools"><button type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>${si>0?`<button type="button" data-r="sup" data-s="${si}">Move section up</button>`:''}${si<S.length-1?`<button type="button" data-r="sdown" data-s="${si}">Move section down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div>`:'';
     row(label,`<div class="res-list">${body}</div>${stools}`);
