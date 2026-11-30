@@ -17,6 +17,13 @@ const optStr = (v, max) => v === undefined || (isStr(v) && v.length <= max);
 const okClip = (c) =>
   c && isStr(c.src) && c.src.length < 500 && optStr(c.poster, 500) && optStr(c.title, 120) && optStr(c.info, 160) && optStr(c.archived, 40);
 
+const okItem = (it) =>
+  it && typeof it === "object" && optStr(it.title, 200) && optStr(it.url, 500) && optStr(it.sub, 200) && optStr(it.when, 80) && optStr(it.text, 1200);
+const okResume = (r) =>
+  r === undefined ||
+  (r && typeof r === "object" && optStr(r.intro, 2000) && optStr(r.pdf, 500) && Array.isArray(r.sections) && r.sections.length <= 20 &&
+    r.sections.every((s) => s && optStr(s.title, 80) && Array.isArray(s.items) && s.items.length <= 40 && s.items.every(okItem)));
+
 export async function onRequestPut({ request, env }) {
   if (!(await isAuthed(request, env))) return unauthorized();
   const text = await request.text();
@@ -29,6 +36,7 @@ export async function onRequestPut({ request, env }) {
   if (!optStr(data.about, 2000) || !optStr(data.worked, 600) || !optStr(data.portrait, 500)) {
     return json({ error: "About section is too long" }, 400);
   }
+  if (!okResume(data.resume)) return json({ error: "Resume section is too long or not valid" }, 400);
   const body = JSON.stringify(data, null, 2);
   // Keep every saved version so a mistake can be rolled back.
   await env.BUCKET.put(`backups/content-${new Date().toISOString()}.json`, body, { httpMetadata: { contentType: "application/json" } });

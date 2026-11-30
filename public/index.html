@@ -153,6 +153,7 @@ footer .inner{padding-block:18px 28px;display:flex;justify-content:space-between
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--mute)}
 .btn:disabled{opacity:.45;cursor:default}
+.btn[hidden]{display:none}
 .btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 dialog.panel{border:0;border-radius:14px;padding:28px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-shadow:0 20px 60px rgba(0,0,0,.18);color:var(--ink);background:var(--paper)}
 dialog.panel::backdrop{background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
@@ -201,7 +202,46 @@ dialog.panel form{display:grid;gap:14px}
 .toast.show{opacity:1}
 .demo{font-size:12px;color:var(--mute);margin:0}
 
+/* Resume */
+.res{display:grid;gap:clamp(40px,6vw,72px);padding-block:8px clamp(24px,4vw,40px)}
+.res-row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,720px);gap:12px clamp(24px,5vw,72px);align-items:start}
+.res-row>h2{margin:0;font-size:13px;font-weight:500;color:var(--mute);padding-top:3px}
+.res-intro{margin:0;font-size:clamp(18px,1.8vw,24px);line-height:1.45;font-weight:300;letter-spacing:-.005em;white-space:pre-line}
+.res-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:14px}
+.res-links a:hover,.res-item a.t:hover{text-decoration:underline;text-underline-offset:4px}
+.res-links a.pdf{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:-5px 0}
+.res-links a.pdf:hover{border-color:var(--mute);text-decoration:none}
+.res-port{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;max-width:720px}
+.res-port a{display:block;position:relative;aspect-ratio:var(--ratio);overflow:hidden;background:var(--soft)}
+.res-port video,.res-port img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.res-port a:hover video{transform:scale(1.03)}
+.res-more{display:inline-block;margin-top:14px;font-size:14px}
+.res-more:hover{text-decoration:underline;text-underline-offset:4px}
+.res-list{display:grid;gap:26px}
+.res-item{display:grid;gap:4px}
+.res-item .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;font-size:16px;color:var(--ink)}
+.res-item .t{font-weight:500}
+.res-item a.t .arr{color:var(--mute);font-weight:400;margin-left:4px;transition:color .2s}
+.res-item a.t:hover .arr{color:var(--ink)}
+.res-item .when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.res-item .sub{font-size:14px;color:var(--mute)}
+.res-item p{margin:4px 0 0;font-size:15px;line-height:1.55;color:#333;white-space:pre-line;max-width:62ch}
+.view-in .res>*{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
+/* Resume editor */
+#resdlg{width:min(760px,calc(100vw - 32px))}
+.r-sec{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px}
+.r-head{display:flex;gap:8px;align-items:end}
+.r-head .field{flex:1}
+.r-item{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.r-ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.r-ctl button,.r-add{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.r-ctl button:hover,.r-add:hover{box-shadow:inset 0 0 0 1px var(--mute)}
+.r-ctl button.danger{color:var(--warn)}
+.r-add{justify-self:start}
+.field textarea.short{min-height:64px}
+
 @media (max-width:760px){
+  .res-row{grid-template-columns:minmax(0,1fr)}
   .about{grid-template-columns:minmax(0,1fr)}
   .about .portrait{max-width:320px}
 }
@@ -242,22 +282,24 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 <a class="skip" href="#work">Skip to work</a>
 <header class="gut"><div class="inner">
   <a class="name" href="#" id="brand">Tanner Hill Dodd</a>
-  <nav aria-label="Main"><a href="#" data-view="work">Work</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a></nav>
+  <nav aria-label="Main"><a href="#" data-view="work">Work</a><a href="#resume" data-view="resume">Resume</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a></nav>
 </div></header>
 
 <div class="gut"><div class="inner updated" id="updated">Last updated Nov 18, 2026</div></div>
 
-<main id="work">
+<main id="page-work">
   <div class="gut"><div class="inner"><div id="hero-slot"></div></div></div>
   <div class="gut"><div class="inner clips" id="clips"></div></div>
   <section class="gut" id="about-sec" hidden aria-labelledby="about-h"><div class="inner about" id="about"></div></section>
 </main>
 
-<main class="gut" id="archive" hidden><div class="inner">
+<main class="gut" id="page-archive" hidden><div class="inner">
   <div class="arch-head"><h1>Archive</h1><span class="note">When a clip on the main page gets replaced, the old one moves here.</span></div>
   <div class="clips arch" id="arch"></div>
   <p class="empty" id="arch-empty">The archive is empty. Use “Archive” or “Replace” on a clip to send it here.</p>
 </div></main>
+
+<main class="gut" id="page-resume" hidden aria-label="Resume"><div class="inner res" id="res"></div></main>
 
 <section id="contact" class="gut" aria-label="Contact"><div class="inner end">
   <p><span class="l1" id="bio1">Clemson University Creative Video.</span><span id="bio2">Fort Mill, SC.</span></p>
@@ -287,6 +329,7 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 <div class="bar" id="bar" role="toolbar" aria-label="Editor">
   <span class="state" id="state">Editing</span>
   <button class="btn ghost" type="button" id="b-details">Site details</button>
+  <button class="btn ghost" type="button" id="b-resume">Resume</button>
   <button class="btn ghost" type="button" id="b-date">Set date to today</button>
   <button class="btn ghost" type="button" id="b-discard">Discard</button>
   <button class="btn" type="button" id="b-save">Save changes</button>
@@ -339,6 +382,20 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
   </form>
 </dialog>
 
+<dialog class="panel" id="resdlg">
+  <form id="res-form">
+    <div><h2>Resume</h2><span class="note">Each entry can have a link, which makes its title clickable. Leave any field empty to hide it. Press Save changes afterwards to publish.</span></div>
+    <label class="field" for="r-intro">Intro<textarea id="r-intro" maxlength="1200" placeholder="A few sentences at the top of the resume"></textarea></label>
+    <div class="field">Resume PDF (optional, adds a download button)
+      <div class="pic"><a id="r-pdf-link" target="_blank" rel="noopener" hidden>Current PDF ↗</a><button class="btn ghost" type="button" id="r-pdf-set">Upload PDF</button><button class="btn ghost" type="button" id="r-pdf-clear" hidden>Remove</button></div>
+    </div>
+    <div id="r-secs" style="display:grid;gap:14px"></div>
+    <button class="r-add" type="button" id="r-addsec">+ Add a section</button>
+    <div class="row"><button class="btn ghost" type="button" id="res-cancel">Cancel</button><button class="btn" type="submit">Done</button></div>
+  </form>
+</dialog>
+<input type="file" id="pdf-picker" accept="application/pdf" hidden>
+
 <script>
 document.documentElement.classList.add('js');
 /* Starting content. On the live site this comes from the server and is edited through the lock in the footer. */
@@ -358,13 +415,34 @@ const DEFAULT_CONTENT = {
     {src:"media/clip-01.mp4", poster:"media/clip-01.jpg"},
     {src:"media/clip-02.mp4", poster:"media/clip-02.jpg"}
   ],
-  archive:[]
+  archive:[],
+  /* Placeholder resume until the real one is filled in */
+  resume:{
+    intro:"I'm a videographer and editor studying at Clemson University, where I film and edit for Clemson Creative Video. I like work that feels cinematic: clean frames, real moments and sound that pulls you in.",
+    pdf:"",
+    sections:[
+      {title:"Experience",items:[
+        {title:"Videographer and editor",sub:"Clemson University Creative Video",when:"2024 to now",text:"Placeholder. Shoot and edit short pieces for social and web. Replace this with what you actually do there."},
+        {title:"Freelance videographer",sub:"Fort Mill, SC",when:"2022 to now",text:"Placeholder. Event, music and brand work for local clients."}
+      ]},
+      {title:"Projects",items:[
+        {title:"Project name",url:"https://www.instagram.com/tannerfilmedthat/",sub:"Client or team",when:"2025",text:"Placeholder. One or two lines on the project. The title links to the video."},
+        {title:"Another project",url:"https://www.tiktok.com/@tannerfilmedthat",when:"2025",text:"Placeholder. Titles with a link get a small arrow."}
+      ]},
+      {title:"Education",items:[
+        {title:"Clemson University",sub:"Degree and major",when:"Expected 20XX"}
+      ]},
+      {title:"Skills",items:[
+        {title:"Tools",text:"Placeholder. For example: Premiere Pro, DaVinci Resolve, After Effects, Sony cameras, gimbal, drone."}
+      ]}
+    ]
+  }
 };
 
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=c=>Object.assign({about:'',worked:'',portrait:'',socials:{},clips:[],archive:[]},c);
+const norm=c=>{const o=Object.assign({about:'',worked:'',portrait:'',socials:{},clips:[],archive:[]},c);if(!o.resume||!Array.isArray(o.resume.sections))o.resume=clone(DEFAULT_CONTENT.resume);return o;};
 let saved=norm(clone(DEFAULT_CONTENT)), content=clone(saved);
 let editing=false, live=false;
 
@@ -462,6 +540,8 @@ function render(){
     ab.appendChild(tx);
   }
 
+  renderResume();
+
   /* Archive */
   const a=$('arch');a.innerHTML='';
   c.archive.forEach((clip,i)=>{
@@ -474,11 +554,49 @@ function render(){
   });
   $('arch-empty').hidden=c.archive.length>0;
 
-  document.querySelectorAll('main').forEach(m=>[...m.querySelectorAll('.hero,.arch-head,.clips>*')].forEach((el,i)=>el.style.setProperty('--d',Math.min(i,6)*80+'ms')));
+  document.querySelectorAll('main').forEach(m=>[...m.querySelectorAll('.hero,.arch-head,.clips>*,.res>*')].forEach((el,i)=>el.style.setProperty('--d',Math.min(i,6)*80+'ms')));
   if(player)document.querySelectorAll('.clip,.hero').forEach(el=>player.observe(el));
   document.querySelectorAll('.reveal').forEach(el=>revealer?revealer.observe(el):el.classList.add('seen'));
   markDirty();
 }
+
+/* ---------- Resume ---------- */
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(/^(https?:|mailto:|\/|#)/i.test(u))return u;if(/^[\w.-]+\.[a-z]{2,}/i.test(u))return'https://'+u;return'';};
+function renderResume(){
+  const c=content,r=c.resume||{sections:[]},el=$('res');el.innerHTML='';
+  const row=(label,inner)=>{const d=document.createElement('section');d.className='res-row';d.innerHTML=`<h2>${esc(label)}</h2><div>${inner}</div>`;el.appendChild(d);return d;};
+  /* Intro and links */
+  const links=[];
+  if(r.pdf)links.push(`<a class="pdf" href="${esc(safeUrl(r.pdf))}" target="_blank" rel="noopener">Download PDF ↓</a>`);
+  if(c.email)links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  [['LinkedIn',c.socials.linkedin],['Instagram',c.socials.instagram],['TikTok',c.socials.tiktok]].forEach(([l,u])=>{if(u)links.push(`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${l} ↗</a>`);});
+  row('About',`${r.intro?`<p class="res-intro">${esc(r.intro)}</p>`:`<p class="res-intro">${esc(c.bio1)} ${esc(c.bio2)}</p>`}${links.length?`<div class="res-links">${links.join('')}</div>`:''}`);
+  /* Portfolio at the top, linking to the Work page */
+  if(c.clips.length){
+    const d=row('Portfolio','<div class="res-port"></div><a class="res-more" href="#">See all work →</a>');
+    const g=d.querySelector('.res-port');
+    c.clips.slice(0,3).forEach((clip,i)=>{
+      const a=document.createElement('a');a.href='#';a.setAttribute('aria-label',(clip.title||'Clip '+(i+1))+'. See all work');
+      const v=videoEl(clip,false);a.appendChild(v);g.appendChild(a);
+    });
+  }
+  /* Sections */
+  (r.sections||[]).forEach(sec=>{
+    const items=(sec.items||[]).filter(it=>it.title||it.sub||it.text||it.when);
+    if(!items.length&&!sec.title)return;
+    row(sec.title||'',`<div class="res-list">${items.map(it=>{
+      const u=safeUrl(it.url);
+      const t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
+      return `<div class="res-item"><div class="hd">${t}${it.when?`<span class="when">${esc(it.when)}</span>`:''}</div>${it.sub?`<div class="sub">${esc(it.sub)}</div>`:''}${it.text?`<p>${esc(it.text)}</p>`:''}</div>`;
+    }).join('')}</div>`);
+  });
+  /* Portfolio tiles play silently while on screen */
+  el.querySelectorAll('.res-port a').forEach(a=>resPlayer?resPlayer.observe(a):a.querySelector('video').play().catch(()=>{}));
+}
+const resPlayer='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target.querySelector('video');if(!v)return;
+  if(e.isIntersecting&&!$('page-resume').hidden){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();
+}),{threshold:.15}):null;
 
 /* ---------- Sound ---------- */
 function setSound(btn,on){
@@ -515,23 +633,27 @@ viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('v-prev').click()
 
 /* ---------- Views ---------- */
 let firstRoute=true, swapTimer;
+const VIEWS=['work','archive','resume'];
 function route(){
   if(location.hash==='#contact'||location.hash==='#top-anchor')return;
-  const a=location.hash==='#archive';
-  const show=$(a?'archive':'work'), hide=$(a?'work':'archive');
+  const name=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'work';
+  const pg=v=>$('page-'+v);
+  const show=pg(name), hide=VIEWS.filter(v=>v!==name).map(pg).filter(m=>!m.hidden);
   document.querySelectorAll('header nav a[data-view]').forEach(l=>{
-    if(l.dataset.view===(a?'archive':'work'))l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
+    if(l.dataset.view===name)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
   });
   clearTimeout(swapTimer);
   const enter=()=>{
-    hide.hidden=true;hide.classList.remove('view-out','view-in');
+    VIEWS.filter(v=>v!==name).map(pg).forEach(m=>{m.hidden=true;m.classList.remove('view-out','view-in');m.querySelectorAll('video').forEach(v=>v.pause());});
     show.hidden=false;show.classList.remove('view-out','view-in');
     scrollTo({top:0,behavior:'instant'});
     if(!firstRoute){void show.offsetWidth;show.classList.add('view-in');}
     firstRoute=false;
+    if(name==='resume'&&resPlayer)show.querySelectorAll('.res-port a').forEach(a=>{resPlayer.unobserve(a);resPlayer.observe(a);});
+    if(name==='work')show.querySelectorAll('.clip video,.hero video').forEach(v=>{if(v.getAttribute('src'))v.play().catch(()=>{});});
   };
-  if(firstRoute||hide.hidden){enter();return;}
-  hide.classList.add('view-out');
+  if(firstRoute||!hide.length){enter();return;}
+  hide.forEach(m=>m.classList.add('view-out'));
   swapTimer=setTimeout(enter,230);
 }
 addEventListener('hashchange',route);
@@ -653,6 +775,75 @@ $('details-form').addEventListener('submit',e=>{
   content.socials={instagram:$('d-ig').value.trim(),tiktok:$('d-tt').value.trim(),linkedin:$('d-li').value.trim()};
   content.portrait=draftPortrait;
   $('details').close();render();
+});
+
+/* Resume editor */
+let rDraft=null;
+const RF=[['title','Title','For example: Videographer, or a project name'],['url','Link (optional)','https://…  makes the title clickable'],['sub','Second line (optional)','Company, client, school or place'],['when','Dates (optional)','2024 to now']];
+function drawResEditor(){
+  const box=$('r-secs');box.innerHTML='';
+  rDraft.sections.forEach((sec,si)=>{
+    const d=document.createElement('div');d.className='r-sec';
+    const n=rDraft.sections.length;
+    d.innerHTML=`<div class="r-head"><label class="field">Section title<input data-s="${si}" data-k="title" value="${esc(sec.title)}" maxlength="60"></label>
+      <div class="r-ctl">${si>0?`<button type="button" data-r="sup" data-s="${si}">Move up</button>`:''}${si<n-1?`<button type="button" data-r="sdown" data-s="${si}">Move down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div></div>`;
+    (sec.items||[]).forEach((it,ii)=>{
+      const m=sec.items.length;
+      const w=document.createElement('div');w.className='r-item';
+      w.innerHTML=`<div class="grid2">${RF.map(([k,l,ph])=>`<label class="field">${l}<input data-s="${si}" data-i="${ii}" data-k="${k}" value="${esc(it[k])}" placeholder="${esc(ph)}" maxlength="${k==='url'?400:140}"></label>`).join('')}</div>
+        <label class="field">Description (optional)<textarea class="short" data-s="${si}" data-i="${ii}" data-k="text" maxlength="800">${esc(it.text)}</textarea></label>
+        <div class="r-ctl">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<m-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove entry</button></div>`;
+      d.appendChild(w);
+    });
+    d.insertAdjacentHTML('beforeend',`<button class="r-add" type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>`);
+    box.appendChild(d);
+  });
+  const l=$('r-pdf-link');l.hidden=!rDraft.pdf;if(rDraft.pdf)l.href=rDraft.pdf;
+  $('r-pdf-clear').hidden=!rDraft.pdf;$('r-pdf-set').textContent=rDraft.pdf?'Replace PDF':'Upload PDF';
+}
+$('b-resume').onclick=()=>{
+  rDraft=clone(content.resume||{intro:'',pdf:'',sections:[]});
+  $('r-intro').value=rDraft.intro||'';drawResEditor();$('resdlg').showModal();
+  if(location.hash!=='#resume')location.hash='#resume';
+};
+$('res-cancel').onclick=()=>$('resdlg').close();
+$('r-secs').addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset||t.dataset.k===undefined)return;
+  const sec=rDraft.sections[+t.dataset.s];
+  if(t.dataset.i===undefined)sec[t.dataset.k]=t.value;else sec.items[+t.dataset.i][t.dataset.k]=t.value;
+});
+$('r-secs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-r]');if(!b)return;
+  const S=rDraft.sections,si=+b.dataset.s,ii=+b.dataset.i,I=S[si]&&S[si].items;
+  switch(b.dataset.r){
+    case 'sup':[S[si-1],S[si]]=[S[si],S[si-1]];break;
+    case 'sdown':[S[si+1],S[si]]=[S[si],S[si+1]];break;
+    case 'sdel':
+      if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.confirm='';b.textContent='Remove section';},3000);return;}
+      S.splice(si,1);break;
+    case 'iup':[I[ii-1],I[ii]]=[I[ii],I[ii-1]];break;
+    case 'idown':[I[ii+1],I[ii]]=[I[ii],I[ii+1]];break;
+    case 'idel':I.splice(ii,1);break;
+    case 'iadd':I.push({title:''});drawResEditor();{const f=$('r-secs').querySelectorAll(`input[data-s="${si}"][data-k="title"][data-i]`);if(f.length)f[f.length-1].focus();}return;
+  }
+  drawResEditor();
+});
+$('r-addsec').onclick=()=>{rDraft.sections.push({title:'',items:[{title:''}]});drawResEditor();const f=$('r-secs').querySelectorAll('input[data-k="title"]:not([data-i])');if(f.length)f[f.length-1].focus();};
+$('r-pdf-set').onclick=()=>{$('pdf-picker').value='';$('pdf-picker').click();};
+$('r-pdf-clear').onclick=()=>{rDraft.pdf='';drawResEditor();};
+$('pdf-picker').addEventListener('change',async()=>{
+  const f=$('pdf-picker').files[0];if(!f)return;
+  if(f.size>20*1024*1024){toast('That PDF is over 20 MB. Use a smaller one');return;}
+  const b=$('r-pdf-set');b.textContent='Uploading…';b.disabled=true;
+  try{rDraft.pdf=live?await uploadWithProgress(f,f.name.replace(/\.pdf$/i,'')+'.pdf'):URL.createObjectURL(f);}
+  catch(e){toast('PDF upload failed. Try again');}
+  b.disabled=false;drawResEditor();
+});
+$('res-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  rDraft.intro=$('r-intro').value.trim();
+  rDraft.sections=rDraft.sections.map(sec=>({title:(sec.title||'').trim(),items:(sec.items||[]).map(it=>{const o={};for(const k of ['title','url','sub','when','text']){const v=(it[k]||'').trim();if(v)o[k]=v;}return o;}).filter(o=>Object.keys(o).length)})).filter(sec=>sec.title||sec.items.length);
+  content.resume=rDraft;$('resdlg').close();render();
 });
 
 /* Clip details */

@@ -27,6 +27,7 @@ Click the lock in the bottom-right corner of the footer and enter your password.
 
 - add a title and details under any clip (Details button)
 - fill in an optional About section (longer bio, "worked with" list, portrait photo) in Site details
+- edit the Resume tab (intro, sections, entries with optional links, and an optional PDF to download) with the Resume button
 
 The first clip on the main page is the big opening clip with your name over it; move any clip to the top to make it the opener. Visitors can click any clip to watch it full screen with sound, and use the arrow keys to step through.
 
