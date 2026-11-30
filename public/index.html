@@ -153,6 +153,7 @@ footer .inner{padding-block:18px 28px;display:flex;justify-content:space-between
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--mute)}
 .btn:disabled{opacity:.45;cursor:default}
+.btn[hidden]{display:none}
 .btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 dialog.panel{border:0;border-radius:14px;padding:28px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 40px);box-shadow:0 20px 60px rgba(0,0,0,.18);color:var(--ink);background:var(--paper)}
 dialog.panel::backdrop{background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
@@ -201,6 +202,46 @@ dialog.panel form{display:grid;gap:14px}
 .toast.show{opacity:1}
 .demo{font-size:12px;color:var(--mute);margin:0}
 
+/* Resume */
+.res{display:grid;gap:clamp(64px,9vw,104px);max-width:640px;padding-block:clamp(32px,6vw,72px) clamp(32px,5vw,56px)}
+.res-row{display:grid;gap:clamp(22px,3vw,30px)}
+.res-row>h2{margin:0;font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.005em}
+.res-row>h2:empty{display:none}
+.res-intro{margin:0;font-size:clamp(19px,2vw,23px);line-height:1.5;font-weight:300;letter-spacing:-.005em;white-space:pre-line}
+.res-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--mute)}
+.res-links a{transition:color .2s}
+.res-links a:hover{color:var(--ink)}
+.res-item a.t:hover{text-decoration:underline;text-underline-offset:4px}
+.res-links a.pdf{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:-5px 0}
+.res-links a.pdf:hover{border-color:var(--mute)}
+.res-list{display:grid;gap:clamp(36px,4.5vw,48px)}
+.res-item{display:grid;gap:3px}
+.res-item .when{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.res-item .hd{font-size:17px;color:var(--ink);letter-spacing:-.005em}
+.res-item .t{font-weight:500}
+.res-item a.t .arr{color:var(--mute);font-weight:400;margin-left:5px;transition:color .2s}
+.res-item a.t:hover .arr{color:var(--ink)}
+.res-item .sub{font-size:15px;color:var(--mute)}
+.res-item p .ln{display:block}
+.res-item p .ln+.ln{margin-top:8px}
+.res-item p{margin:10px 0 0;font-size:15px;line-height:1.65;color:#3a3a3a;white-space:pre-line}
+.view-in .res>*{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
+/* Resume, editing on the page */
+.editing [data-rk]{outline:1px dashed #d4d4d4;outline-offset:3px;border-radius:2px;cursor:text;min-width:2ch;display:inline-block}
+.editing p[data-rk],.editing .res-intro[data-rk]{display:block}
+.editing [data-rk]:hover{outline-color:var(--mute)}
+.editing [data-rk]:focus{outline:1px solid var(--ink)}
+[data-rk]:empty::before{content:attr(data-ph);color:#c4c4c4}
+.r-tools{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}
+.editing .r-tools{display:flex}
+.r-tools button,.r-tools input{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.r-tools button:hover{box-shadow:inset 0 0 0 1px var(--mute)}
+.r-tools button.danger{color:var(--warn)}
+.r-tools input{cursor:text;font-weight:400;min-width:0;flex:1 1 220px;max-width:360px}
+.r-tools input:focus{box-shadow:inset 0 0 0 1px var(--ink)}
+.r-add-sec{display:none}
+.editing .r-add-sec{display:grid}
+
 @media (max-width:760px){
   .about{grid-template-columns:minmax(0,1fr)}
   .about .portrait{max-width:320px}
@@ -239,25 +280,27 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#work">Skip to portfolio</a>
 <header class="gut"><div class="inner">
   <a class="name" href="#" id="brand">Tanner Hill Dodd</a>
-  <nav aria-label="Main"><a href="#" data-view="work">Work</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a></nav>
+  <nav aria-label="Main"><a href="#resume" data-view="resume">Resume</a><a href="#" data-view="work">Portfolio</a><a href="#archive" data-view="archive">Archive</a><a href="#contact">Contact</a><a class="game" href="/retro/" aria-label="Retro version of the site" title="Retro version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7.5h9a5 5 0 0 1 4.9 6l-.7 3.4a2.4 2.4 0 0 1-4.2 1l-1.9-2.4h-5.2l-1.9 2.4a2.4 2.4 0 0 1-4.2-1l-.7-3.4a5 5 0 0 1 4.9-6z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6"/><circle cx="17" cy="13" r=".6"/></svg></a></nav>
 </div></header>
 
 <div class="gut"><div class="inner updated" id="updated">Last updated Nov 18, 2026</div></div>
 
-<main id="work">
+<main id="page-work">
   <div class="gut"><div class="inner"><div id="hero-slot"></div></div></div>
   <div class="gut"><div class="inner clips" id="clips"></div></div>
   <section class="gut" id="about-sec" hidden aria-labelledby="about-h"><div class="inner about" id="about"></div></section>
 </main>
 
-<main class="gut" id="archive" hidden><div class="inner">
+<main class="gut" id="page-archive" hidden><div class="inner">
   <div class="arch-head"><h1>Archive</h1><span class="note">When a clip on the main page gets replaced, the old one moves here.</span></div>
   <div class="clips arch" id="arch"></div>
   <p class="empty" id="arch-empty">The archive is empty. Use “Archive” or “Replace” on a clip to send it here.</p>
 </div></main>
+
+<main class="gut" id="page-resume" hidden aria-label="Resume"><div class="inner res" id="res"></div></main>
 
 <section id="contact" class="gut" aria-label="Contact"><div class="inner end">
   <p><span class="l1" id="bio1">Clemson University Creative Video.</span><span id="bio2">Fort Mill, SC.</span></p>
@@ -339,6 +382,8 @@ figure.drop-target::after{content:'Drop to replace this clip';position:absolute;
   </form>
 </dialog>
 
+<input type="file" id="pdf-picker" accept="application/pdf" hidden>
+
 <script>
 document.documentElement.classList.add('js');
 /* Starting content. On the live site this comes from the server and is edited through the lock in the footer. */
@@ -358,13 +403,14 @@ const DEFAULT_CONTENT = {
     {src:"media/clip-01.mp4", poster:"media/clip-01.jpg"},
     {src:"media/clip-02.mp4", poster:"media/clip-02.jpg"}
   ],
-  archive:[]
+  archive:[],
+  resume:{"intro": "I study Packaging Science at Clemson University, where I'm also a videographer for Clemson Athletics Creative Solutions. On the side I run Tannerfilmedthat, a photo and video business with 400+ clients.", "pdf": "", "sections": [{"title": "Education", "items": [{"when": "Expected May 2029", "title": "Clemson University", "sub": "B.S. Packaging Science · GPA 3.94", "text": "President's List, Dean's List and SC LIFE Scholarship. Member of the Packaging Science Club."}]}, {"title": "Experience", "items": [{"when": "May 2026 – Present", "title": "Clemson Athletics Creative Solutions", "sub": "Videographer", "text": "Shoot and edit games and events across every Clemson sport: highlights, hype videos and recaps for the official channels, sometimes out within 35 minutes of the final whistle."}, {"when": "2022 – Present", "title": "Tannerfilmedthat", "url": "https://www.instagram.com/tannerfilmedthat/", "sub": "Founder", "text": "A freelance photo and video business with 400+ clients, including Charlotte FC, Dylan Gossett and The 502s, and an audience of 24,000+ followers."}, {"when": "Aug 2025 – Feb 2026", "title": "GMFlo", "sub": "Sports photographer", "text": "Photographed 15+ Clemson football and basketball games, with media credentials for the Pinstripe Bowl."}]}, {"title": "Leadership", "items": [{"when": "Jul 2026 – Present", "title": "Chapter Room", "sub": "Chief Marketing Officer", "text": "Lead marketing on a 9-person team building a free iOS app for fraternity and sorority chapters."}, {"when": "2023 – 2025", "title": "Fort Mill High School Student Media", "sub": "Founder", "text": "Started the school's athletics and news social accounts and ran them through graduation."}]}, {"title": "Awards", "items": [{"when": "2023", "title": "HOSA South Carolina State Competition", "sub": "3rd place, Medical Photography"}]}, {"title": "Skills", "items": [{"title": "Software", "text": "Premiere Pro, After Effects, Photoshop, Illustrator, Lightroom, InDesign, DaVinci Resolve, Final Cut Pro"}, {"title": "Production", "text": "Live events, fast-turnaround editing, Sony a7R IV, drone"}]}]}
 };
 
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=c=>Object.assign({about:'',worked:'',portrait:'',socials:{},clips:[],archive:[]},c);
+const norm=c=>{const o=Object.assign({about:'',worked:'',portrait:'',socials:{},clips:[],archive:[]},c);if(!o.resume||!Array.isArray(o.resume.sections))o.resume=clone(DEFAULT_CONTENT.resume);return o;};
 let saved=norm(clone(DEFAULT_CONTENT)), content=clone(saved);
 let editing=false, live=false;
 
@@ -462,6 +508,8 @@ function render(){
     ab.appendChild(tx);
   }
 
+  renderResume();
+
   /* Archive */
   const a=$('arch');a.innerHTML='';
   c.archive.forEach((clip,i)=>{
@@ -474,12 +522,48 @@ function render(){
   });
   $('arch-empty').hidden=c.archive.length>0;
 
-  document.querySelectorAll('main').forEach(m=>[...m.querySelectorAll('.hero,.arch-head,.clips>*')].forEach((el,i)=>el.style.setProperty('--d',Math.min(i,6)*80+'ms')));
+  document.querySelectorAll('main').forEach(m=>[...m.querySelectorAll('.hero,.arch-head,.clips>*,.res>*')].forEach((el,i)=>el.style.setProperty('--d',Math.min(i,6)*80+'ms')));
   if(player)document.querySelectorAll('.clip,.hero').forEach(el=>player.observe(el));
   document.querySelectorAll('.reveal').forEach(el=>revealer?revealer.observe(el):el.classList.add('seen'));
   markDirty();
 }
 
+/* ---------- Resume ---------- */
+const safeUrl=u=>{u=String(u||'').trim();if(!u)return'';if(/^(https?:|mailto:|\/|#)/i.test(u))return u;if(/^[\w.-]+\.[a-z]{2,}/i.test(u))return'https://'+u;return'';};
+const CE=(()=>{try{const d=document.createElement('div');d.contentEditable='plaintext-only';return d.contentEditable==='plaintext-only'?'plaintext-only':'true';}catch(e){return 'true';}})();
+function renderResume(){
+  const c=content,r=c.resume||(c.resume={intro:'',pdf:'',sections:[]}),el=$('res');el.innerHTML='';
+  const E=editing;
+  /* Editable text: shown as plain text normally, typed into directly when unlocked */
+  const ed=(tag,cls,key,val,ph,extra='')=>(!E&&!val)?'':`<${tag} class="${cls}"${E?` contenteditable="${CE}" spellcheck="true" data-rk="${key}" data-ph="${esc(ph)}"`:''}${extra}>${esc(val)}</${tag}>`;
+  const row=(labelHtml,inner)=>{const d=document.createElement('section');d.className='res-row';d.innerHTML=`<h2>${labelHtml}</h2><div>${inner}</div>`;el.appendChild(d);return d;};
+  /* Intro, with a link to the portfolio first */
+  const links=['<a href="#">Portfolio →</a>'];
+  if(r.pdf)links.push(`<a class="pdf" href="${esc(safeUrl(r.pdf))}" target="_blank" rel="noopener">Download PDF ↓</a>`);
+  if(c.email)links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  [['LinkedIn',c.socials.linkedin],['Instagram',c.socials.instagram],['TikTok',c.socials.tiktok]].forEach(([l,u])=>{if(u)links.push(`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${l} ↗</a>`);});
+  const intro=E||r.intro?ed('p','res-intro','intro',r.intro,'A few sentences about you'):`<p class="res-intro">${esc(c.bio1)} ${esc(c.bio2)}</p>`;
+  row('',`${intro}<div class="res-links">${links.join('')}</div>${E?`<div class="r-tools"><button type="button" data-r="pdf">${r.pdf?'Replace PDF':'Upload resume PDF'}</button>${r.pdf?'<button type="button" class="danger" data-r="pdfdel">Remove PDF</button>':''}</div>`:''}`);
+  /* Sections */
+  const S=r.sections||[];
+  S.forEach((sec,si)=>{
+    const items=sec.items||[];
+    const shown=E?items:items.filter(it=>it.title||it.sub||it.text||it.when);
+    if(!E&&!shown.length&&!sec.title)return;
+    const label=E?ed('span','','s.'+si+'.title',sec.title,'Section name'):esc(sec.title||'');
+    const body=shown.map((it,ii)=>{
+      const k=`s.${si}.${ii}.`,u=safeUrl(it.url);
+      let t;
+      if(E)t=ed('span','t',k+'title',it.title,'Title');
+      else t=it.title?(u?`<a class="t" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.title)}<span class="arr">↗</span></a>`:`<span class="t">${esc(it.title)}</span>`):'<span></span>';
+      const tools=E?`<div class="r-tools"><input type="url" data-rl="${si}.${ii}" value="${esc(it.url)}" placeholder="Link (optional), makes the title clickable" aria-label="Link">${ii>0?`<button type="button" data-r="iup" data-s="${si}" data-i="${ii}">Move up</button>`:''}${ii<items.length-1?`<button type="button" data-r="idown" data-s="${si}" data-i="${ii}">Move down</button>`:''}<button type="button" class="danger" data-r="idel" data-s="${si}" data-i="${ii}">Remove</button></div>`:'';
+      return `<div class="res-item">${ed('div','when',k+'when',it.when,'Dates')}<div class="hd">${t}</div>${ed('div','sub',k+'sub',it.sub,'Second line: company, client or place')}${E?ed('p','',k+'text',it.text,'Description'):(it.text?`<p>${it.text.split(/\n+/).map(l=>`<span class="ln">${esc(l)}</span>`).join('')}</p>`:'')}${tools}</div>`;
+    }).join('');
+    const stools=E?`<div class="r-tools"><button type="button" data-r="iadd" data-s="${si}">+ Add an entry</button>${si>0?`<button type="button" data-r="sup" data-s="${si}">Move section up</button>`:''}${si<S.length-1?`<button type="button" data-r="sdown" data-s="${si}">Move section down</button>`:''}<button type="button" class="danger" data-r="sdel" data-s="${si}">Remove section</button></div>`:'';
+    row(label,`<div class="res-list">${body}</div>${stools}`);
+  });
+  if(E){const d=row('','<div class="r-tools"><button type="button" data-r="sadd">+ Add a section</button></div>');d.classList.add('r-add-sec');}
+}
 /* ---------- Sound ---------- */
 function setSound(btn,on){
   btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');
@@ -515,23 +599,26 @@ viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('v-prev').click()
 
 /* ---------- Views ---------- */
 let firstRoute=true, swapTimer;
+const VIEWS=['work','archive','resume'];
 function route(){
   if(location.hash==='#contact'||location.hash==='#top-anchor')return;
-  const a=location.hash==='#archive';
-  const show=$(a?'archive':'work'), hide=$(a?'work':'archive');
+  const name=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'work';
+  const pg=v=>$('page-'+v);
+  const show=pg(name), hide=VIEWS.filter(v=>v!==name).map(pg).filter(m=>!m.hidden);
   document.querySelectorAll('header nav a[data-view]').forEach(l=>{
-    if(l.dataset.view===(a?'archive':'work'))l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
+    if(l.dataset.view===name)l.setAttribute('aria-current','page');else l.removeAttribute('aria-current');
   });
   clearTimeout(swapTimer);
   const enter=()=>{
-    hide.hidden=true;hide.classList.remove('view-out','view-in');
+    VIEWS.filter(v=>v!==name).map(pg).forEach(m=>{m.hidden=true;m.classList.remove('view-out','view-in');m.querySelectorAll('video').forEach(v=>v.pause());});
     show.hidden=false;show.classList.remove('view-out','view-in');
     scrollTo({top:0,behavior:'instant'});
     if(!firstRoute){void show.offsetWidth;show.classList.add('view-in');}
     firstRoute=false;
+    if(name==='work')show.querySelectorAll('.clip video,.hero video').forEach(v=>{if(v.getAttribute('src'))v.play().catch(()=>{});});
   };
-  if(firstRoute||hide.hidden){enter();return;}
-  hide.classList.add('view-out');
+  if(firstRoute||!hide.length){enter();return;}
+  hide.forEach(m=>m.classList.add('view-out'));
   swapTimer=setTimeout(enter,230);
 }
 addEventListener('hashchange',route);
@@ -590,6 +677,7 @@ function markDirty(){
 function setEditing(on){
   editing=on;document.body.classList.toggle('editing',on);
   $('lock').setAttribute('aria-label',on?'Lock editor':'Edit site');
+  renderResume();
   markDirty();
 }
 function monthYear(){return new Date().toLocaleDateString('en-US',{month:'short',year:'numeric'});}
@@ -618,6 +706,7 @@ $('b-out').onclick=lockUp;
 $('b-discard').onclick=()=>{content=clone(saved);render();toast('Changes discarded');};
 $('b-date').onclick=()=>{content.updated=today();render();};
 $('b-save').onclick=async()=>{
+  tidyResume();
   if(!live){saved=clone(content);markDirty();toast('Preview mode: nothing was saved to the live site');return;}
   const b=$('b-save');b.disabled=true;b.textContent='Saving…';
   try{
@@ -653,6 +742,62 @@ $('details-form').addEventListener('submit',e=>{
   content.socials={instagram:$('d-ig').value.trim(),tiktok:$('d-tt').value.trim(),linkedin:$('d-li').value.trim()};
   content.portrait=draftPortrait;
   $('details').close();render();
+});
+
+function tidyResume(){const r=content.resume;if(!r)return;r.sections=(r.sections||[]).map(sec=>({title:(sec.title||'').trim(),items:(sec.items||[]).filter(it=>Object.keys(it).some(k=>it[k]))})).filter(sec=>sec.title||sec.items.length);renderResume();}
+/* Resume editor: type straight onto the page while unlocked */
+function rSet(key,val){
+  const p=key.split('.'),r=content.resume;
+  if(p[0]==='intro')r.intro=val;
+  else if(p.length===3)r.sections[+p[1]].title=val;
+  else{const it=r.sections[+p[1]].items[+p[2]];if(val)it[p[3]]=val;else delete it[p[3]];}
+  markDirty();
+}
+const resEl=$('res');
+resEl.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.rk){const v=t.innerText.replace(/ /g,' ').replace(/\n{3,}/g,'\n\n').trim();rSet(t.dataset.rk,v);if(!v&&t.innerHTML!=='')t.innerHTML='';return;}
+  if(t.dataset&&t.dataset.rl){const [si,ii]=t.dataset.rl.split('.').map(Number);const it=content.resume.sections[si].items[ii];const v=t.value.trim();if(v)it.url=v;else delete it.url;markDirty();}
+});
+resEl.addEventListener('paste',e=>{
+  const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;
+  e.preventDefault();const txt=(e.clipboardData||window.clipboardData).getData('text');
+  document.execCommand('insertText',false,txt);
+});
+resEl.addEventListener('keydown',e=>{
+  const t=e.target.closest&&e.target.closest('[data-rk]');if(!t)return;
+  /* Only the intro and descriptions can have line breaks */
+  if(e.key==='Enter'&&!/(^intro$|\.text$)/.test(t.dataset.rk)){e.preventDefault();t.blur();}
+});
+resEl.addEventListener('click',e=>{
+  if(editing&&e.target.closest('a')&&!e.target.closest('[data-r]')){e.preventDefault();return;}
+  const b=e.target.closest('[data-r]');if(!b||!editing)return;
+  const S=content.resume.sections,si=+b.dataset.s,ii=+b.dataset.i,I=S[si]&&S[si].items;
+  let focus=null;
+  switch(b.dataset.r){
+    case 'sup':[S[si-1],S[si]]=[S[si],S[si-1]];break;
+    case 'sdown':[S[si+1],S[si]]=[S[si],S[si+1]];break;
+    case 'sdel':
+      if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Tap again to remove';setTimeout(()=>{b.dataset.confirm='';b.textContent='Remove section';},3000);return;}
+      S.splice(si,1);break;
+    case 'sadd':S.push({title:'',items:[{}]});focus=`s.${S.length-1}.title`;break;
+    case 'iup':[I[ii-1],I[ii]]=[I[ii],I[ii-1]];break;
+    case 'idown':[I[ii+1],I[ii]]=[I[ii],I[ii+1]];break;
+    case 'idel':I.splice(ii,1);break;
+    case 'iadd':I.push({});focus=`s.${si}.${I.length-1}.title`;break;
+    case 'pdf':$('pdf-picker').value='';$('pdf-picker').click();return;
+    case 'pdfdel':content.resume.pdf='';break;
+  }
+  renderResume();markDirty();
+  if(focus){const f=resEl.querySelector(`[data-rk="${focus}"]`);if(f)f.focus();}
+});
+$('pdf-picker').addEventListener('change',async()=>{
+  const f=$('pdf-picker').files[0];if(!f)return;
+  if(f.size>20*1024*1024){toast('That PDF is over 20 MB. Use a smaller one');return;}
+  toast('Uploading PDF…');
+  try{content.resume.pdf=live?await uploadWithProgress(f,f.name.replace(/\.pdf$/i,'')+'.pdf'):URL.createObjectURL(f);toast('PDF added. Press Save changes to publish');}
+  catch(e){toast('PDF upload failed. Try again');}
+  renderResume();markDirty();
 });
 
 /* Clip details */
