@@ -89,7 +89,9 @@ header nav .game svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke
 /* Archive */
 .arch-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;padding-block:8px 22px}
 .arch-head h1{margin:0;font-size:clamp(22px,3vw,30px);font-weight:500;letter-spacing:-.01em}
-.clips.arch{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.clips.arch{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Two small clips per row on phones: tap to open, so the overlay buttons go */
+@media (max-width:640px){.clips.arch{gap:12px}.arch .snd,.arch .expand{display:none}.arch .cap{font-size:13px}}
 
 /* Page switch animation */
 .view-out{opacity:0;transform:translateY(-10px);transition:opacity .22s ease,transform .22s ease}
@@ -198,7 +200,7 @@ dialog.panel form{display:grid;gap:14px}
 .busy i{display:block;width:min(240px,60%);height:3px;background:var(--line);border-radius:3px;overflow:hidden}
 .busy i b{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
 .empty{display:none;color:var(--mute);font-size:14px;margin:0}
-.editing .empty{display:block}
+.editing .empty:not([hidden]){display:block}
 .first-run{display:none}
 .editing .first-run.on{display:block;padding:40px 0;color:var(--mute);font-size:14px}
 
@@ -574,9 +576,7 @@ function render(){
   c.archive.forEach((clip,i)=>{
     const d=document.createElement('div');d.className='item';
     d.appendChild(clipEl(clip,{idx:i,list:'archive',tools:`<button data-act="restore" data-i="${i}">Back to main page</button><button class="danger" data-act="adelete" data-i="${i}">Delete</button>`}));
-    const n=document.createElement('div');n.className='cap';
-    n.innerHTML=`<b>${esc(clip.title||'')}</b><span>${clip.archived?'On the main page until '+esc(clip.archived):''}</span>`;
-    if(clip.title||clip.archived)d.appendChild(n);
+    const cap=capEl({title:clip.title});if(cap)d.appendChild(cap);
     a.appendChild(d);
   });
   $('arch-empty').hidden=c.archive.length>0;
